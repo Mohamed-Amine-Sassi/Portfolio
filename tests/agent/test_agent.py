@@ -148,3 +148,10 @@ def test_errors_say_nothing_about_the_inside(web, monkeypatch):
     monkeypatch.setattr(server, "graph", Broken())
     res = web.ask()
     assert last(res) == {"error": "broken"} and "secret" not in res.text
+
+
+def test_meaning_is_found_without_shared_words():
+    assert K.vectors.dtype == "float32"
+    assert K.search(["Where is Mohamed Amine at university?"])[0].title == "Studies"
+    assert "Languages" in [c.title for c in K.search(["Quelles langues parle Mohamed Amine ?"])]
+    assert K.embed.tokens("Café, RAG!") == [101, 7668, 1010, 17768, 999, 102]

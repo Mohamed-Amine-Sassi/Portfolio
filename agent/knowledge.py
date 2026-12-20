@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 import yaml
-from tokenizers import Tokenizer
+
+from .embed import MiniLM
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -67,22 +67,9 @@ def build_chunks() -> tuple[list[Chunk], Chunk]:
 
 class Knowledge:
     def __init__(self) -> None:
-        self.tokenizer = Tokenizer.from_file(str(ROOT / "agent/model/tokenizer.json"))
-        self.tokenizer.enable_truncation(256)
-        self.tokenizer.enable_padding()
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
-        self.model = ort.InferenceSession(str(ROOT / "agent/model/model_quantized.onnx"), options, providers=["CPUExecutionProvider"])
+        self.embed = MiniLM()
         self.chunks, self.overview = build_chunks()
         self.vectors = self.embed([f"{c.title}. {c.text}" for c in self.chunks])
-
-    def embed(self, texts: list[str]) -> np.ndarray:
-        enc = self.tokenizer.encode_batch(texts)
-        ids = np.array([e.ids for e in enc], dtype=np.int64)
-        mask = np.array([e.attention_mask for e in enc], dtype=np.int64)
-        out = self.model.run(None, {"input_ids": ids, "attention_mask": mask, "token_type_ids": np.zeros_like(ids)})[0]
-        pooled = (out * mask[..., None]).sum(1) / mask.sum(1, keepdims=True)
-        return pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
 
     def search(self, queries: list[str], k: int = 6) -> list[Chunk]:
         scores = (self.embed(queries) @ self.vectors.T).max(0)

@@ -30,8 +30,11 @@ for (const [name, make] of Object.entries(scenes)) {
   const t0 = Date.now();
   const { world, radius, clips, balls = clips[0].length, anchors, tallAnchors, shadow, glass, floor, sun, flood, marble } = make();
   const solid = mergeGeometries(world.solids.map((s) => s.geometry));
-  const bvh = new MeshBVH(mergeGeometries([solid, ...world.movers.flat().map((s) => s.geometry)].map((g) => g.clone())));
-  const fixed = new MeshBVH(solid.clone()); // what shades a marble: movers are out of its way by then
+  // What blocks light needs positions only, so painted parts (which also have a uv) can join in.
+  const bare = (g) => { const c = g.clone(); c.deleteAttribute('uv'); return c; };
+  const still = [solid, ...world.painted.map((s) => s.geometry)];
+  const bvh = new MeshBVH(mergeGeometries([...still, ...world.movers.flat().map((s) => s.geometry)].map(bare)));
+  const fixed = new MeshBVH(mergeGeometries(still.map(bare))); // what shades a marble: movers are out of its way by then
   let shadeWith = bvh;
   const ray = new THREE.Ray();
   const hit = (o, d) => { ray.origin.copy(o); ray.direction.copy(d); return shadeWith.raycastFirst(ray, THREE.DoubleSide) !== null; };
@@ -62,19 +65,21 @@ for (const [name, make] of Object.entries(scenes)) {
   const build = (parts, g) => {
     const colors = [];
     for (const s of parts) { const c = new THREE.Color(s.color).convertLinearToSRGB(); for (let i = 0; i < s.geometry.attributes.position.count; i++) colors.push(c.r, c.g, c.b); }
-    return { P: g.attributes.position, N: g.attributes.normal, I: g.index.array, colors };
+    return { P: g.attributes.position, N: g.attributes.normal, I: g.index.array, uv: g.attributes.uv, colors };
   };
   const parts = [build(world.solids, solid)];
   if (world.glass.length) parts.push(build(world.glass, mergeGeometries(world.glass.map((s) => s.geometry))));
 
   for (const m of world.movers) parts.push(build(m, mergeGeometries(m.map((s) => s.geometry))));
 
+  if (world.painted.length) parts.push(build(world.painted, mergeGeometries(world.painted.map((s) => s.geometry)))); // always last
+
   const box = new THREE.Box3();
   for (const q of parts) box.union(new THREE.Box3().setFromBufferAttribute(q.P));
   const mid = box.getCenter(new THREE.Vector3()), half = Math.max(...box.getSize(new THREE.Vector3()).toArray()) / 2;
 
   const total = parts.reduce((a, q) => a + q.P.count, 0), nIdx = parts.reduce((a, q) => a + q.I.length, 0);
-  const pos = new Int16Array(total * 4), nor = new Int8Array(total * 4), col = new Uint8Array(total * 4), idx = new Uint32Array(nIdx);
+  const pos = new Int16Array(total * 4), nor = new Int8Array(total * 4), col = new Uint8Array(total * 4), idx = new Uint32Array(nIdx), uvs = new Uint16Array(world.painted.length ? total * 2 : 0);
   let v = 0, i0 = 0;
   const p = new THREE.Vector3(), n = new THREE.Vector3();
   for (const q of parts) {
@@ -85,6 +90,7 @@ for (const [name, make] of Object.entries(scenes)) {
       // pos.w = sun light, color.a = sky light
       const [s, k] = light(p.clone().addScaledVector(n, 0.02), n);
       pos.set([(p.x - mid.x) / half, (p.y - mid.y) / half, (p.z - mid.z) / half, s].map((x) => Math.round(x * 32767)), v * 4);
+      if (q.uv && uvs.length) uvs.set([q.uv.getX(i), q.uv.getY(i)].map((x) => Math.round(x * 65535)), v * 2);
       nor.set([n.x, n.y, n.z].map((x) => Math.round(x * 127)), v * 4);
       col.set([q.colors[i * 3], q.colors[i * 3 + 1], q.colors[i * 3 + 2], k].map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255)), v * 4);
     }
@@ -115,11 +121,11 @@ for (const [name, make] of Object.entries(scenes)) {
 
   shadeWith = bvh;
 
-  const head = Buffer.from(JSON.stringify({ v: total, i: nIdx, groups, mid: mid.toArray(), half, balls, movers: world.movers.length, glassGroup: world.glass.length ? 1 : 0, clips: clips.length, radius, shadow, glass, samples: ROUTE, sun: sunDir.toArray(), floor, flood, marble }));
+  const head = Buffer.from(JSON.stringify({ v: total, i: nIdx, groups, mid: mid.toArray(), half, balls, movers: world.movers.length, glassGroup: world.glass.length ? 1 : 0, paint: world.painted.length ? 1 : 0, clips: clips.length, radius, shadow, glass, samples: ROUTE, sun: sunDir.toArray(), floor, flood, marble }));
   const pad = Buffer.alloc((4 - ((4 + head.length) % 4)) % 4, 32);
   const len = Buffer.alloc(4);
   len.writeUInt32LE(head.length + pad.length);
-  const bin = gzipSync(Buffer.concat([len, head, pad, ...[pos, nor, col, idx, path].map((a) => Buffer.from(a.buffer))]), { level: 9 });
+  const bin = gzipSync(Buffer.concat([len, head, pad, ...[pos, nor, col, idx, path, uvs].map((a) => Buffer.from(a.buffer))]), { level: 9 });
   writeFileSync(new URL(`${name}.mesh`, out), bin);
 
   // What the page itself needs: label positions inside the design frame, and when each node is reached.

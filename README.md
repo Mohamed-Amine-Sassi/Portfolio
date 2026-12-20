@@ -23,6 +23,7 @@ The page works without `.env`. Only the chatbot needs it.
 | To change | Edit | Then run, with `npm run dev` open |
 |---|---|---|
 | A project | `content/projects/` | `npm run answers` |
+| Your motto, status or the first machine's labels | `content/profile/profile.yaml` | `npm run answers` |
 | The course or the timeline | `content/teaching/`, `content/timeline/` | `npm run bake`, `npm run posters`, `npm run answers` |
 | Other chatbot facts | `content/agent/agent.yaml` | `npm run answers` |
 

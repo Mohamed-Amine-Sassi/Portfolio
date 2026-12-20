@@ -29,11 +29,13 @@ class Actor {
     if (this.machine || this.state !== 'idle') return;
     this.state = 'loading';
     try {
-      const [baked, map] = await Promise.all([loadBaked(`/scenes/${this.name}.mesh`), new THREE.TextureLoader().loadAsync(`/scenes/${this.name}-floor.webp`)]);
+      const picture = (kind: string) => new THREE.TextureLoader().loadAsync(`/scenes/${this.name}-${kind}.webp`);
+      const [baked, map] = await Promise.all([loadBaked(`/scenes/${this.name}.mesh`), picture('floor')]);
+      const painting = baked.head.paint ? await picture('paint') : undefined;
       this.env = studio(gl, baked.head.flood, baked.head.sun);
       this.scene.environment = this.env.texture;
       this.scene.environmentIntensity = 0.42;
-      const m = new Machine(baked, map);
+      const m = new Machine(baked, map, painting);
       this.scene.add(m.group);
       await gl.compileAsync(this.scene, this.cam);
       this.machine = m;

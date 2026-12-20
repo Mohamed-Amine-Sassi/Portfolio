@@ -4,7 +4,12 @@ const links = [['Work', '#work'], ['Teaching', '#teaching'], ['About', '#about']
 ---
 <header class="nav">
   <a class="nav-name" href="#top">{Astro.props.name}</a>
-  <nav aria-label="Main">
+  <nav class="tabs" aria-label="Main">
+    <span class="tabs-glass" aria-hidden="true"></span>
+    <span class="tabs-drop" aria-hidden="true"></span>
     {links.map(([label, href]) => <a href={href}>{label}</a>)}
   </nav>
 </header>
+<script>
+  import '../stage/tabs';
+</script>

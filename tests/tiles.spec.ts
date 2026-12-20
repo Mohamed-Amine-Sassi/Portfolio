@@ -26,8 +26,10 @@ for (const [w, h] of sizes) {
     await page.goto('/');
     await page.evaluate(() => scrollTo(0, document.getElementById('more')!.offsetTop));
     await page.waitForTimeout(2200);
+    // On a phone the tabs float over the scrolling tiles on purpose, on frosted glass.
+    if (w < h) await expect(page.locator('.tabs')).toHaveClass(/frosted/);
     const bad = await page.evaluate(() => {
-      const all = [...document.querySelectorAll('.tiles h2, .tiles h3, .tiles p, .tiles .marble img, .nav-name, .nav nav a')].filter((e) => e.checkVisibility({ visibilityProperty: true }));
+      const all = [...document.querySelectorAll('.tiles h2, .tiles h3, .tiles p, .tiles .marble img, .nav-name, .tabs a')].filter((e) => !(innerWidth < innerHeight && e.closest('.tabs')) && e.checkVisibility({ visibilityProperty: true }));
       const box = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return (e.tagName === 'IMG' ? e : r).getBoundingClientRect(); };
       const out: string[] = [];
       all.forEach((e, i) => {

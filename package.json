@@ -7,6 +7,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "bake": "node scripts/bake/bake.mjs",
+    "paint": "node scripts/paint.mjs",
     "posters": "node scripts/posters.mjs",
     "answers": ".venv/bin/python scripts/answers.py",
     "test": ".venv/bin/pytest -q tests/agent && playwright test"

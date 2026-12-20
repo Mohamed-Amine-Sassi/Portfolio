@@ -7,12 +7,12 @@ import { getPose, setPose } from './progress';
 const sections = [...document.querySelectorAll<HTMLElement>('.scene')];
 const scenes = sections.filter((s) => s.dataset.scene);
 
-// The menu takes the text colour of the section under it.
+// The name takes the text colour of the section under it. The tabs look after themselves (tabs.ts).
 const nav = document.querySelector<HTMLElement>('.nav')!;
 const tone = () => {
   const y = nav.offsetHeight * 0.6;
   const under = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-  // Between two sections text passes behind the menu, so it steps aside.
+  // Between two sections text passes behind the menu: the name steps aside.
   nav.classList.toggle('away', sections.some((s) => { const t = (s.querySelector('.scene-pin') ?? s).getBoundingClientRect(); return t.top < innerHeight * 0.98 && t.bottom > y && Math.abs(t.top) > 24 && (t.top < 0 || t.top < y * 1.6); }));
   if (under && nav.dataset.tone !== under.dataset.tone) nav.dataset.tone = under.dataset.tone;
 };

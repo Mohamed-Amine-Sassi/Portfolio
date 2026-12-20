@@ -25,6 +25,30 @@ test('every menu link leads to its section', async ({ page }) => {
   }
 });
 
+test('the lit tab follows the section, and the first page has none', async ({ page }) => {
+  await page.goto('/');
+  const lit = page.locator('.tabs a[aria-current]');
+  await expect(lit).toHaveCount(0);
+  for (const [id, name] of [['gig-scanner', 'Work'], ['more', 'Work'], ['teaching', 'Teaching'], ['ask', 'About'], ['contact', 'Contact']]) {
+    await page.evaluate((id) => scrollTo(0, document.getElementById(id)!.offsetTop + 2), id);
+    await expect(lit).toHaveText([name]);
+    await expect.poll(() => page.evaluate(() => {
+      const a = document.querySelector('.tabs a[aria-current]')!.getBoundingClientRect(), d = document.querySelector('.tabs-drop')!.getBoundingClientRect();
+      return Math.max(Math.abs(a.left - d.left), Math.abs(a.right - d.right));
+    })).toBeLessThan(1);
+  }
+});
+
+test('on a phone the tabs are at the bottom and work', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const box = (await page.locator('.tabs').boundingBox())!;
+  expect(box.y).toBeGreaterThan(740);
+  expect(box.y + box.height).toBeLessThan(844);
+  await page.locator('.tabs').getByRole('link', { name: 'About' }).click();
+  await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('about')!.getBoundingClientRect().top)), { timeout: 8000 }).toBeLessThan(4);
+});
+
 test('a phone number and the Groq key are not in the built site', () => {
   const env = (() => { try { return readFileSync('.env', 'utf8'); } catch { return ''; } })();
   const digits = env.match(/PHONE_NUMBER=(.*)/)?.[1].replace(/\D/g, '').slice(-8);
@@ -44,7 +68,7 @@ for (const [w, h] of sizes) for (const [id, scene] of [['teaching', 'teach'], ['
     await goTo(page, id, scene);
     expect(await clashes(page, scene, texts[scene])).toEqual([]);
     const underMenu = await page.evaluate((sel) => {
-      const menu = [...document.querySelectorAll('.nav-name, .nav nav a')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+      const menu = [...document.querySelectorAll('.nav-name, .tabs')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
       return [...document.querySelectorAll(sel)].filter((e) => { const a = e.getBoundingClientRect(); return a.width && menu.some((b) => a.left < b.right && a.right > b.left && a.top < b.bottom - 8 && a.bottom > b.top + 4); }).map((e) => e.textContent);
     }, texts[scene]);
     expect(underMenu).toEqual([]);

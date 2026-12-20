@@ -2,8 +2,8 @@
 export type Shot = { fov: number; from: [number, number, number]; to: [number, number, number] };
 export const shots: Record<string, { wide: Shot; tall: Shot }> = {
   hero: {
-    wide: { fov: 26.5, from: [-9, 18, 38], to: [-9.2, 6.9, 0] },
-    tall: { fov: 47, from: [-11, 17, 36], to: [-2.6, 10.6, 0] },
+    wide: { fov: 26.5, from: [-8.5, 17.4, 41], to: [-7.55, 5.5, 0] },
+    tall: { fov: 54, from: [-10, 16, 37], to: [-0.9, 10.3, 0] },
   },
   rag: {
     wide: { fov: 24.4, from: [2.8, 18, 40.5], to: [2.75, 5.2, 0] },
@@ -25,7 +25,7 @@ export const shots: Record<string, { wide: Shot; tall: Shot }> = {
   },
   story: {
     wide: { fov: 24.5, from: [4, 11.5, 42], to: [-0.9, 6.75, 0] },
-    tall: { fov: 37, from: [5.5, 11, 46], to: [5.9, 11.2, 0] },
+    tall: { fov: 37, from: [5.5, 11, 46], to: [5.9, 8.9, 0] },
   },
   ask: {
     wide: { fov: 24, from: [3, 10.5, 31], to: [5.7, 4.55, 0] },

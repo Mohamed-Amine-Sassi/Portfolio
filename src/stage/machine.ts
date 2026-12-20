@@ -5,7 +5,7 @@ import type { Pose } from './progress';
 
 type Head = {
   v: number; i: number; groups: [number, number][]; mid: [number, number, number]; half: number;
-  balls: number; movers: number; glassGroup: number; clips: number; radius: number; samples: number; sun: [number, number, number];
+  balls: number; movers: number; glassGroup: number; paint?: number; clips: number; radius: number; samples: number; sun: [number, number, number];
   floor: { x: [number, number]; z: [number, number] }; flood: string; marble?: string;
   shadow: [string, number]; glass: [number, number, number];
 };
@@ -57,7 +57,7 @@ export class Machine {
   private path: Float32Array;
   private trash: { dispose(): void }[] = [];
 
-  constructor({ head, buf, at }: Baked, floorMap: THREE.Texture) {
+  constructor({ head, buf, at }: Baked, floorMap: THREE.Texture, painting?: THREE.Texture) {
     const { v, i, mid, half, balls, movers, clips, radius, samples } = head;
     this.rows = balls + movers;
     let o = at;
@@ -65,7 +65,7 @@ export class Machine {
     const nor = new Int8Array(buf, o, v * 4); o += v * 4;
     const col = new Uint8Array(buf, o, v * 4); o += v * 4;
     const idx = new Uint32Array(buf, o, i); o += i * 4;
-    this.path = new Float32Array(buf, o, clips * this.rows * samples * 5);
+    this.path = new Float32Array(buf, o, clips * this.rows * samples * 5); o += this.path.byteLength;
     this.samples = samples;
 
     const uSun = { value: new THREE.Vector3(...head.sun) };
@@ -78,9 +78,11 @@ export class Machine {
     geo.setAttribute('aSun', new THREE.InterleavedBufferAttribute(ib, 1, 3, true));
     geo.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(nor, 4), 3, 0, true));
     geo.setAttribute('aCol', new THREE.BufferAttribute(col, 4, true));
+    if (head.paint) geo.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(buf, o, v * 2), 2, true));
     geo.setIndex(new THREE.BufferAttribute(idx, 1));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1.75);
     head.groups.slice(0, 1 + head.glassGroup).forEach(([a, n], g) => geo.addGroup(a, n, g));
+    if (head.paint) geo.addGroup(...head.groups.at(-1)!, 2);
 
     const bakedLight = (s: THREE.WebGLProgramParametersWithUniforms) => {
       s.uniforms.uBall = this.uBall;
@@ -98,12 +100,15 @@ export class Machine {
     const key = `baked-${balls}-${radius}`;
     const solid = ceramic({}, key, bakedLight);
     const glass = ceramic({ roughness: 0.04, transparent: true, opacity: 0.36, color: new THREE.Color(...head.glass), depthWrite: false, side: THREE.DoubleSide }, key, bakedLight);
-    const body = new THREE.Mesh(geo, [solid, glass]);
+    // Painted parts: the same glaze over a picture.
+    const paint = ceramic({ map: painting ?? null }, `${key}-paint`, bakedLight);
+    if (painting) { painting.colorSpace = THREE.SRGBColorSpace; painting.anisotropy = 8; this.trash.push(painting); }
+    const body = new THREE.Mesh(geo, [solid, glass, paint]);
     body.position.set(...mid);
     body.scale.setScalar(half);
 
     // Moving parts share the same buffers and draw their own slice.
-    for (const [a, n] of head.groups.slice(1 + head.glassGroup)) {
+    for (const [a, n] of head.groups.slice(1 + head.glassGroup, 1 + head.glassGroup + movers)) {
       const g = new THREE.BufferGeometry();
       for (const [k, v] of Object.entries(geo.attributes)) g.setAttribute(k, v);
       g.setIndex(geo.index);
@@ -157,7 +162,7 @@ export class Machine {
       this.group.add(b);
       this.trash.push(red);
     }
-    this.trash.push(geo, solid, glass, floor.geometry, floor.material, sphere, floorMap);
+    this.trash.push(geo, solid, glass, paint, floor.geometry, floor.material, sphere, floorMap);
   }
   private samples: number;
   private rows: number;

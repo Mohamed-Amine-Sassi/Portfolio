@@ -7,8 +7,9 @@ const profile = defineCollection({
   schema: z.strictObject({
     name: z.string().min(1),
     headline: z.string().min(1),
+    motto: z.string().min(1),
+    stations: z.array(z.strictObject({ name: z.enum(['Study', 'Build', 'Teach']), text: z.string().min(1), to: z.enum(['work', 'teaching', 'about', 'contact']) })).length(3),
     intro: z.string().min(1),
-    introShort: z.string().min(1),
     status: z.string().min(1),
     github: z.url(),
     linkedin: z.url(),

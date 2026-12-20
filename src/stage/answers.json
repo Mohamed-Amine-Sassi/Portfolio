@@ -1,5 +1,5 @@
 {
- "version": "7f591bf48c1b9860",
+ "version": "45ebaed3c9f96d45",
  "answers": {
   "What did Mohamed Amine build at Attijari bank?": {
    "steps": [
@@ -9,7 +9,7 @@
     ],
     [
      "GradeDocuments",
-     "3 relevant"
+     "2 relevant"
     ],
     [
      "Generate",
@@ -20,7 +20,7 @@
      "passed"
     ]
    ],
-   "answer": "Mohamed Amine built the MoneyPersona project during his summer internship at Attijari bank Tunisie. It is a LangGraph pipeline with FastAPI, MongoDB and Groq that creates a financial persona from transaction data.",
+   "answer": "Mohamed Amine built MoneyPersona during his internship at Attijari bank. It is a LangGraph pipeline served with FastAPI that reads customer data from MongoDB, selects a financial persona with rules, and generates a story using an LLM on Groq.",
    "sources": [
     {
      "label": "LinkedIn profile",
@@ -143,7 +143,7 @@
      "passed"
     ]
    ],
-   "answer": "You can reach Mohamed Amine Sassi by email at sssmouhamedamine@gmail.com, via LinkedIn at https://www.linkedin.com/in/sassi-mohamed-amine, or on GitHub at https://github.com/Mohamed-Amine-Sassi.",
+   "answer": "You can reach Mohamed Amine Sassi via email at sssmouhamedamine@gmail.com, on LinkedIn at https://www.linkedin.com/in/sassi-mohamed-amine, or on GitHub at https://github.com/Mohamed-Amine-Sassi.",
    "sources": [
     {
      "label": "Contact",

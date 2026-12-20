@@ -23,7 +23,7 @@ test('a run lights every node in order, shows the recorded answer, then offers a
   await goTo(page, 'work', 'rag');
   await page.evaluate(() => {
     const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
-    new MutationObserver(() => { const n = document.querySelector<HTMLElement>('.label.on')?.dataset.node; if (n && seen.at(-1) !== n) seen.push(n); }).observe(document.querySelector('.frame')!, { subtree: true, attributeFilter: ['class'] });
+    new MutationObserver(() => { const n = document.querySelector<HTMLElement>('.label.on')?.dataset.node; if (n && seen.at(-1) !== n) seen.push(n); }).observe(document.querySelector('[data-scene=rag] .frame')!, { subtree: true, attributeFilter: ['class'] });
   });
   await page.getByRole('button', { name: 'Run a question' }).click();
   await expect(page.locator('.rag-question')).toHaveText(project.runs[0].question);

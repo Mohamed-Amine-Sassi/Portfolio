@@ -1,17 +1,22 @@
 # Who you are. The page and, later, the chatbot both read this file.
 name: Mohamed Amine Sassi
-headline: I build AI that checks its own work.
+headline: I’m Mohamed Amine.
+motto: AI engineer. I turn LLMs from cool demos into agents that hold up in the real world.
+# The three labels on the first machine. `to` is the section each one opens.
+stations:
+  - { name: Study, text: ISSAT Sousse, to: about }
+  - { name: Build, text: RAG and agents, to: work }
+  - { name: Teach, text: Year-long LLM course, to: teaching }
 intro: AI engineer working on RAG pipelines, tool-calling agents and multi-agent systems with LangGraph.
-introShort: AI engineer working on RAG pipelines, tool-calling agents and multi-agent systems.
-status: Software engineering student at ISSAT Sousse. Based in Nabeul, Tunisia.
+status: Software engineering student at ISSAT Sousse. Interned at Attijari bank. Based in Nabeul, Tunisia.
 github: https://github.com/Mohamed-Amine-Sassi
 linkedin: https://www.linkedin.com/in/sassi-mohamed-amine
 email: sssmouhamedamine@gmail.com
 # No phone number on purpose: this file is public and the chatbot reads it.
 about:
   - I started with full-stack MERN apps and moved deep into LLMs and agentic systems.
-  - What draws me is taking AI from “cool demo” to something that holds up against real data and real constraints.
-aboutShort: I started with full-stack MERN apps and moved deep into LLMs and agentic systems. I like taking AI from “cool demo” to something that holds up against real data.
+  - What draws me is making AI that still works on real data, under real constraints.
+aboutShort: I started with full-stack MERN apps and moved deep into LLMs and agentic systems. I like making AI that still works on real data.
 certificates:
   - DataCamp AI Engineer for Developers Associate
   - CCNA Switching, Routing, and Wireless Essentials

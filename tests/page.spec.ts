@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { diff, hideText, live, shot, showPosters, sizes } from './helpers';
+import { clashes, diff, hideText, live, shot, showPosters, sizes } from './helpers';
 
 test('all text is in the HTML without JavaScript', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build AI that checks its own work.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Mohamed Amine.');
   await expect(page.getByRole('heading', { name: 'Self-Correcting RAG' })).toBeVisible();
   await expect(page.locator('.poster img').first()).toBeVisible();
   await expect(page.locator('[data-run]')).toBeHidden();
@@ -43,12 +43,23 @@ for (const [w, h] of sizes) {
     const button = (await page.locator('.hero-copy .btn').first().boundingBox())!;
     expect(button.height).toBeGreaterThanOrEqual(43);
     expect(button.y + button.height).toBeLessThan(h);
+    expect(await clashes(page, 'hero', '.station,.hero-copy h1,.motto,.hero-copy .btn,.hero-status')).toEqual([]);
     await hideText(page);
     const a = await shot(page);
     await showPosters(page);
     expect(diff(a, await shot(page))).toBeLessThan(2.5);
   });
 }
+
+test('the machine labels lead to their sections', async ({ page }) => {
+  await page.goto('/');
+  for (const [name, id] of [['Study', 'about'], ['Build', 'work'], ['Teach', 'teaching']]) {
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator('.station', { hasText: name }).focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate((id) => Math.abs(document.getElementById(id)!.getBoundingClientRect().top), id), { timeout: 8000 }).toBeLessThan(4);
+  }
+});
 
 test('"Follow the marble" runs the machine and arrives at the work section', async ({ page }) => {
   const errors: string[] = [];

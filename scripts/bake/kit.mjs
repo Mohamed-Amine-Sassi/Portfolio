@@ -42,6 +42,7 @@ function orientOutward(g) {
 export class World {
   solids = []; // {geometry, color}
   glass = [];
+  painted = []; // {geometry, color}, textured with public/scenes/<name>-paint.webp
   movers = []; // parts that slide as one piece; their offset comes from the clip
   mover() { const m = []; this.movers.push(m); return m; }
 
@@ -59,6 +60,16 @@ export class World {
     if (list !== this.glass) orientOutward(g);
     list.push({ geometry: g.applyMatrix4(o.matrixWorld), color });
     return o;
+  }
+  /** Add a part that shows a piece of the scene's painting: [x0, y0, x1, y1] from the top left, 0 to 1. */
+  paint(geometry, [x0, y0, x1, y1], p, r) {
+    const o = new THREE.Object3D();
+    if (p) o.position.copy(p);
+    if (r) o.rotation.set(...r);
+    o.updateMatrixWorld(true);
+    const g = geometry.clone(), uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, x0 + (x1 - x0) * uv.getX(i), 1 - y1 + (y1 - y0) * uv.getY(i));
+    this.painted.push({ geometry: g.applyMatrix4(o.matrixWorld), color: '#ffffff' });
   }
   /** Add a part whose transform is computed by `place(object3d)`. */
   put(geometry, color, place, list = this.solids) {

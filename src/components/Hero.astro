@@ -1,13 +1,20 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Scene from './Scene.astro';
+import baked from '../stage/baked/hero.json';
 interface Props { me: CollectionEntry<'profile'>['data'] }
 const { me } = Astro.props;
 ---
 <Scene id="top" scene="hero" flood="ochre" tone="dark" drive="pin" eager>
+  <div class="frame">
+    {me.stations.map(({ name, text, to }) => {
+      const [x, y] = baked.wide[name], [tx, ty] = baked.tall[name];
+      return <a class="station" href={`#${to}`} data-node={name} style={`--x:${x};--y:${y};--tx:${tx};--ty:${ty}`}><b>{name}</b> <span>{text}</span></a>;
+    })}
+  </div>
   <div class="hero-copy">
     <h1>{me.headline}</h1>
-    <p class="lede"><span class="wide-only">{me.intro}</span><span class="tall-only">{me.introShort}</span></p>
+    <p class="motto">{me.motto}</p>
     <p class="actions">
       <a class="btn" href="#work" data-follow>Follow the marble</a>
       <a class="btn btn-line wide-only" href="#contact">Get in touch</a>
@@ -15,3 +22,8 @@ const { me } = Astro.props;
   </div>
   <p class="hero-status">{me.status}</p>
 </Scene>
+<script>
+  import baked from '../stage/baked/hero.json';
+  import { trace } from '../stage/trace';
+  trace('hero', baked);
+</script>

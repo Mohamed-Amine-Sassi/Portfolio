@@ -22,10 +22,21 @@ tone();
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.registerPlugin(ScrollTrigger);
-  const lenis = new Lenis({ lerp: 0.12, anchors: true });
+  const lenis = new Lenis({ lerp: 0.12 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+
+  // Links to a section. The browser's own jump is stopped, or the two would fight over the position.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'), to = link && document.getElementById(link.hash.slice(1));
+    if (!to || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, '', link.hash);
+    to.tabIndex = -1; // so the keyboard continues from there
+    to.focus({ preventScroll: true });
+    lenis.scrollTo(to.getBoundingClientRect().top + scrollY, { force: true });
+  });
 
   for (const el of scenes) {
     const name = el.dataset.scene!, enter = el.dataset.drive === 'enter';

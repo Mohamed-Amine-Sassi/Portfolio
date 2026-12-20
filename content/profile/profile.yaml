@@ -7,7 +7,7 @@ status: Software engineering student at ISSAT Sousse. Based in Nabeul, Tunisia.
 github: https://github.com/Mohamed-Amine-Sassi
 linkedin: https://www.linkedin.com/in/sassi-mohamed-amine
 email: sssmouhamedamine@gmail.com
-# The phone number is NOT here: it lives in the PHONE_NUMBER environment variable (see .env.example).
+# No phone number on purpose: this file is public and the chatbot reads it.
 about:
   - I started with full-stack MERN apps and moved deep into LLMs and agentic systems.
   - What draws me is taking AI from “cool demo” to something that holds up against real data and real constraints.

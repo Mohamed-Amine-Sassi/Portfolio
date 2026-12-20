@@ -5,11 +5,8 @@ test('the page works under its own security rules', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.route('**/api/phone', (r) => r.fulfill({ json: { number: '+216 00 000 000' } }));
   await page.goto('/');
   for (const [id, scene] of [['top', 'hero'], ['work', 'rag'], ['ask', 'ask'], ['contact', 'end']]) await goTo(page, id, scene);
-  await page.getByRole('button', { name: 'Show number' }).click();
-  await expect(page.getByRole('link', { name: '+216 00 000 000' })).toBeVisible();
   expect(errors).toEqual([]);
   const ran = await page.evaluate(async () => {
     const s = document.createElement('script');

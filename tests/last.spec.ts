@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { POST } from '../api/phone';
 import { clashes, diff, goTo, hideText, shot, showPosters, sizes } from './helpers';
 
 for (const [id, scene, steps] of [['teaching', 'teach', ['Chatbot', 'RAG', 'LangChain', 'LangGraph']], ['about', 'story', ['0', '1', '2', '3', '4']]] as const) {
@@ -26,37 +25,11 @@ test('every menu link leads to its section', async ({ page }) => {
   }
 });
 
-test('"Show number" shows a number to call, or points to email', async ({ page }) => {
-  let status = 503;
-  await page.route('**/api/phone', (r) => r.fulfill({ status, json: { number: '+216 00 000 000' } }));
-  await page.goto('/');
-  await goTo(page, 'contact', 'end');
-  await page.getByRole('button', { name: 'Show number' }).click();
-  await expect(page.locator('.end-status')).toContainText('write me an email');
-  status = 200;
-  await page.getByRole('button', { name: 'Show number' }).click();
-  const link = page.getByRole('link', { name: '+216 00 000 000' });
-  await expect(link).toHaveAttribute('href', 'tel:+21600000000');
-  await expect(link).toBeFocused();
-});
-
-test('the phone endpoint refuses strangers and limits repeats', async () => {
-  const ask = async (headers: Record<string, string>) => (await POST(new Request('http://x/api/phone', { method: 'POST', headers }))).status;
-  for (const k of ['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']) delete process.env[k];
-  delete process.env.PHONE_NUMBER;
-  expect(await ask({ 'x-portfolio': '1' })).toBe(503);
-  process.env.PHONE_NUMBER = '+216 00 000 000';
-  expect(await ask({})).toBe(403);
-  expect(await ask({ 'x-portfolio': '1', 'sec-fetch-site': 'cross-site' })).toBe(403);
-  for (let i = 0; i < 5; i++) expect(await ask({ 'x-portfolio': '1' })).toBe(200);
-  expect(await ask({ 'x-portfolio': '1' })).toBe(429);
-});
-
-test('the real phone number and the Groq key are not in the built site', () => {
+test('a phone number and the Groq key are not in the built site', () => {
   const env = (() => { try { return readFileSync('.env', 'utf8'); } catch { return ''; } })();
   const digits = env.match(/PHONE_NUMBER=(.*)/)?.[1].replace(/\D/g, '').slice(-8);
-  test.skip(!digits, 'no .env on this machine');
-  const leaks = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(html|js|css|json|txt|xml)$/.test(f)).filter((f) => readFileSync(`dist/${f}`, 'utf8').replace(/[\s.-]/g, '').includes(digits!));
+  test.skip(!env, 'no .env on this machine');
+  const leaks = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(html|js|css|json|txt|xml)$/.test(f)).filter((f) => digits && readFileSync(`dist/${f}`, 'utf8').replace(/[\s.-]/g, '').includes(digits));
   expect(leaks.length).toBe(0);
   const key = env.match(/GROQ_API_KEY=["']?([^"'\s]+)/)?.[1];
   const keys = key ? readdirSync('dist', { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && readFileSync(`${f.parentPath}/${f.name}`).includes(key)) : [];

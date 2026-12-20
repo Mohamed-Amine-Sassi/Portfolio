@@ -10,8 +10,7 @@ const localApi = {
   name: 'local-api',
   enforce: 'pre',
   configureServer(server) {
-    const { PHONE_NUMBER, GROQ_API_KEY } = loadEnv('development', process.cwd(), '');
-    process.env.PHONE_NUMBER ??= PHONE_NUMBER;
+    const { GROQ_API_KEY } = loadEnv('development', process.cwd(), '');
     if (!server.httpServer) return; // astro check
     if (existsSync('.venv/bin/python')) {
       let agent;
@@ -21,11 +20,6 @@ const localApi = {
       server.watcher.add(['agent', 'content']).on('change', restart);
       server.httpServer?.once('close', () => agent.kill());
     } else console.warn('The chatbot is off. Once: python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt');
-    server.middlewares.use('/api/phone', async (req, res) => {
-      const { POST } = await server.ssrLoadModule('/api/phone.ts');
-      const out = req.method === 'POST' ? await POST(new Request('http://localhost/api/phone', { method: 'POST', headers: req.headers })) : new Response(null, { status: 405 });
-      res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
-    });
   },
 };
 

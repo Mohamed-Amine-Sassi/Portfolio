@@ -1,5 +1,5 @@
 {
- "version": "c9e8c0cd7bfbba14",
+ "version": "7f591bf48c1b9860",
  "answers": {
   "What did Mohamed Amine build at Attijari bank?": {
    "steps": [
@@ -9,7 +9,7 @@
     ],
     [
      "GradeDocuments",
-     "2 relevant"
+     "3 relevant"
     ],
     [
      "Generate",
@@ -20,7 +20,7 @@
      "passed"
     ]
    ],
-   "answer": "Mohamed Amine built MoneyPersona during his summer internship at Attijari bank Tunisie. It turns transactions into a financial persona using a LangGraph pipeline served with FastAPI and backed by Python, MongoDB and Groq.",
+   "answer": "Mohamed Amine built the MoneyPersona project during his summer internship at Attijari bank Tunisie. It is a LangGraph pipeline with FastAPI, MongoDB and Groq that creates a financial persona from transaction data.",
    "sources": [
     {
      "label": "LinkedIn profile",
@@ -116,7 +116,7 @@
      "passed"
     ]
    ],
-   "answer": "The course starts with building a chatbot and then progresses through Retrieval‑Augmented Generation, LangChain and LangGraph. It is a year‑long program taught at the Microsoft ISSAT Sousse club.",
+   "answer": "The course starts with building a chatbot and then progresses through Retrieval‑Augmented Generation, LangChain and LangGraph. It is a year‑long program taught by Mohamed Amine Sassi at the Microsoft ISSAT Sousse club.",
    "sources": [
     {
      "label": "Teaching",
@@ -143,7 +143,7 @@
      "passed"
     ]
    ],
-   "answer": "You can reach Mohamed Amine Sassi via email at sssmouhamedamine@gmail.com, on LinkedIn at https://www.linkedin.com/in/sassi-mohamed-amine, or on GitHub at https://github.com/Mohamed-Amine-Sassi.",
+   "answer": "You can reach Mohamed Amine Sassi by email at sssmouhamedamine@gmail.com, via LinkedIn at https://www.linkedin.com/in/sassi-mohamed-amine, or on GitHub at https://github.com/Mohamed-Amine-Sassi.",
    "sources": [
     {
      "label": "Contact",

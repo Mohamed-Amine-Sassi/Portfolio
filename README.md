@@ -16,7 +16,7 @@ cp .env.example .env    # then fill it in
 npm run dev             # http://localhost:4321
 ```
 
-The page works without `.env`. Only the chatbot and "Show number" need it.
+The page works without `.env`. Only the chatbot needs it.
 
 ## Change it
 

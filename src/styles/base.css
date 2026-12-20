@@ -91,6 +91,7 @@ html:not(.js) .needs-js { display: none; }
 
 /* A scene pins to the screen while scrolling moves its marbles.
    Stacking: section colour, then the page's canvas, then the pinned text. */
+[tabindex='-1']:focus { outline: none; }
 .scene { position: relative; background: var(--flood); }
 .scene[data-tone='light'] { color: var(--white); }
 .drive-pin { height: 340vh; }
@@ -265,8 +266,6 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 .end-email { display: inline-block; font-size: max(20px, 31 * var(--u)); font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .end-email:hover { background-size: 100% 2px; }
 .end-reach .actions { margin-top: max(14px, 28 * var(--u)); }
-.end-status { position: absolute; top: 100%; font-size: 14px; }
-.end-status:not(:empty) { margin-top: 4px; }
 
 @media (max-aspect-ratio: 1/1) {
   .label { left: calc(50% + var(--tx) * 100%); top: calc(50% + var(--ty) * 100%); font-size: max(10px, 11 * var(--u)); padding: 0.45em 0.8em 0.55em; }
@@ -305,7 +304,7 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .story-facts h3::after { content: ': '; white-space: pre; }
   .story-facts h3:last-of-type::before { content: '\A'; white-space: pre; }
   .story-facts li:not(:last-child)::after { content: ', '; }
-  .end-reach .actions { max-width: 252px; }
+  .end-reach .actions { max-width: max(252px, 290 * var(--u)); }
   .ask-title { top: calc(84 * var(--u)); font-size: calc(40 * var(--u)); }
   .ask-text { display: none; }
   .ask-chat { left: max(12px, 14 * var(--u)); right: max(12px, 14 * var(--u)); top: calc(300 * var(--u)); bottom: 12px; width: auto; justify-content: flex-end; gap: 10px; font-size: max(14.5px, 15 * var(--u)); }
@@ -317,7 +316,6 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .end-copy p { font-size: max(15px, 17 * var(--u)); line-height: 1.42; margin-top: 14px; }
   .end-reach { top: calc(256 * var(--u)); bottom: auto; right: var(--pad); }
   .end-email { font-size: max(17px, 19 * var(--u)); }
-  .end-number { background: var(--btn); box-shadow: none; }
   .end-reach .btn { padding: 0.8em 1.25em; }
   .money-copy { top: calc(84 * var(--u)); display: block; }
   .money-copy h2 { font-size: calc(43 * var(--u)); }

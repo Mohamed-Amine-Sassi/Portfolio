@@ -1,0 +1,10 @@
+name: Gig Scanner
+description: It scans job postings, scores the fit and drafts a pitch. Then the graph stops and waits for a person.
+stack: LangGraph interrupts, Gmail through MCP, FastAPI, Postgres and React.
+github: https://github.com/Mohamed-Amine-Sassi/GigScanner
+machine: gig
+
+# Not shown on the page: facts for the chatbot.
+details: >-
+  It searches for freelance and job postings with Tavily, and an LLM on Groq drafts the pitch. Only pitches a person
+  approves are sent, by email, through a Gmail MCP server. It is an agent with a human in the loop, not a RAG project.

@@ -1,0 +1,46 @@
+# The "Ask my agent" section. The chatbot also reads every other file in content/, so most facts live there.
+# After changing any content, run `npm run answers` to record the suggested questions again.
+heading: Ask my agent
+text: It answers only from the facts I gave it, and it names its sources.
+placeholder: Ask about my work, studies or skills
+placeholderShort: Ask about my work
+# Shown as a real recorded conversation.
+examples:
+  - What did Mohamed Amine build at Attijari bank?
+  - Who is Mohamed Amine’s favourite singer?
+suggestions:
+  - Which projects use RAG?
+  - What does the course cover?
+  - How do I get in touch?
+
+# Facts that are not written elsewhere on the page. Public ones only: visitors can read them.
+# `link` is the place on the site or the web that the answer points to.
+facts:
+  - title: Studies
+    source: LinkedIn profile
+    link: https://www.linkedin.com/in/sassi-mohamed-amine
+    text: >-
+      Mohamed Amine is studying for an engineer's degree in software engineering at ISSAT Sousse (Institut Supérieur des
+      Sciences Appliquées et de Technologie de Sousse), from September 2023 to June 2028.
+  - title: Internship at Attijari bank
+    source: LinkedIn profile
+    link: https://www.linkedin.com/in/sassi-mohamed-amine
+    text: Mohamed Amine was a summer intern at Attijari bank Tunisie, in Tunis, for one month in July 2026. The internship project was MoneyPersona.
+  - title: Skills
+    source: LinkedIn profile
+    link: https://www.linkedin.com/in/sassi-mohamed-amine
+    text: >-
+      Mohamed Amine builds multi-node stateful graphs with conditional routing, tool-calling agents, RAG pipelines and
+      multi-agent supervisor architectures with LangGraph and LangChain. Skills also include LCEL chains, custom agent
+      executors, Streamlit, Render and full-stack MERN development (MongoDB, Express, React, Node.js).
+  - title: Languages
+    source: LinkedIn profile
+    link: https://www.linkedin.com/in/sassi-mohamed-amine
+    text: Mohamed Amine speaks Arabic (native or bilingual), French (professional working level) and English (professional working level).
+  - title: This website and its chatbot
+    source: This website
+    link: "#ask"
+    text: >-
+      This chatbot is a LangGraph graph modelled on Mohamed Amine's Self-Correcting RAG. It retrieves facts, grades them,
+      rewrites the question once if nothing fits, writes an answer, and checks that answer against the facts before showing it.
+      If it finds nothing, it says so.

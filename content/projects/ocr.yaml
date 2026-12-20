@@ -1,0 +1,10 @@
+name: OCR
+description: Reads Tunisian vehicle registration cards into JSON
+details: >-
+  It cleans up a photo of the card with OpenCV and reads the Arabic and Latin text with EasyOCR. Llama 3.2, running
+  locally through Ollama, then sorts the text into seven fields such as plate number, owner, manufacturer and chassis number.
+tech: [Python, OpenCV, EasyOCR, LangChain, Ollama, Llama 3.2]
+date: 2026-04
+github: https://github.com/Mohamed-Amine-Sassi/OCR
+motif: scan
+order: 2

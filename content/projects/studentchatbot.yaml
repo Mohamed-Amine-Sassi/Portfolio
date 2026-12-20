@@ -1,0 +1,11 @@
+name: StudentChatBot
+description: PDF question answering with local LLaMA through Ollama
+details: >-
+  It is a RAG assistant for students. A student uploads a course PDF and asks questions about it. The text is cut into overlapping chunks of 200 words,
+  embedded with all-MiniLM-L6-v2 and stored in ChromaDB. The four closest chunks go to Llama 3.2 3B, which runs locally
+  through Ollama. The prompt tells it to say it does not know when the document has no answer.
+tech: [Python, Flask, ChromaDB, Sentence Transformers, Ollama, Llama 3.2, Express, React]
+date: 2026-02
+github: https://github.com/Mohamed-Amine-Sassi/StudentChatBot
+motif: document
+order: 1

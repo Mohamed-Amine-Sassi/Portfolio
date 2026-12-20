@@ -1,0 +1,10 @@
+---
+interface Props { name: string }
+const links = [['Work', '#work'], ['Teaching', '#teaching'], ['About', '#about'], ['Contact', '#contact']];
+---
+<header class="nav">
+  <a class="nav-name" href="#top">{Astro.props.name}</a>
+  <nav aria-label="Main">
+    {links.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+</header>

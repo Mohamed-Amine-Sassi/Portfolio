@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+.venv/
+__pycache__/
+.pytest_cache/

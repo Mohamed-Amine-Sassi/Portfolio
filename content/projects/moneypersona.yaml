@@ -1,0 +1,11 @@
+name: MoneyPersona
+description: Built during my internship at Attijari bank Tunisie. It turns transactions into a financial persona. Rules pick the persona, and the LLM writes the story.
+machine: money
+# No `github:` on purpose: the public repo still has live keys in its history. Add the link once they are replaced.
+# Not shown on the page: facts for the chatbot.
+details: >-
+  It is a LangGraph pipeline, served with FastAPI, that reads a bank customer's features from MongoDB and validates them.
+  Rules, not the LLM, choose the financial persona. An LLM on Groq then writes the story, and a guardrail checks the
+  text. It can also compare the customer with peers and detect seasonal spending spikes. It is not a RAG project.
+tech: [Python, LangGraph, FastAPI, MongoDB, Groq]
+date: 2026-07

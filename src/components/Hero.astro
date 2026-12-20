@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+interface Props { me: CollectionEntry<'profile'>['data'] }
+const { me } = Astro.props;
+---
+<Scene id="top" scene="hero" flood="ochre" tone="dark" drive="pin" eager>
+  <div class="hero-copy">
+    <h1>{me.headline}</h1>
+    <p class="lede"><span class="wide-only">{me.intro}</span><span class="tall-only">{me.introShort}</span></p>
+    <p class="actions">
+      <a class="btn" href="#work" data-follow>Follow the marble</a>
+      <a class="btn btn-line wide-only" href="#contact">Get in touch</a>
+    </p>
+  </div>
+  <p class="hero-status">{me.status}</p>
+</Scene>

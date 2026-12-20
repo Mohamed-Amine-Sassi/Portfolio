@@ -1,0 +1,46 @@
+---
+import { createHash } from 'node:crypto';
+import { globSync, readFileSync } from 'node:fs';
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+import Labels from './Labels.astro';
+import baked from '../stage/baked/ask.json';
+import recorded from '../stage/answers.json';
+interface Props { agent: CollectionEntry<'agent'>['data'] }
+const { agent } = Astro.props;
+type Saved = { steps: string[][]; answer: string; sources: { label: string; link: string }[] };
+
+// Recorded answers are used only while the content they came from is unchanged (same sum as agent/knowledge.py).
+const sum = createHash('sha256');
+for (const f of globSync('**/*.yaml', { cwd: 'content' }).map((f) => f.replaceAll('\\', '/')).sort()) sum.update(readFileSync(`content/${f}`, 'utf8').replaceAll('\r\n', '\n'));
+const fresh = sum.digest('hex').slice(0, 16) === recorded.version;
+if (!fresh) console.warn('Content changed: suggested questions will be answered live. Run `npm run answers` to record them again.');
+const saved: Record<string, Saved> = fresh ? recorded.answers : {};
+const examples = agent.examples.filter((q) => saved[q]);
+---
+<Scene id="ask" scene="ask" flood="navy" tone="light" drive="enter">
+  <Labels baked={baked} />
+  <h2 class="ask-title">{agent.heading}</h2>
+  <p class="ask-text">{agent.text}</p>
+  <div class="ask-chat">
+    <div class="ask-log" role="log" aria-label="Conversation" tabindex="0">
+      {examples.map((q) => (
+        <p class="ask-q">{q}</p>
+        <div class="ask-a">
+          <p>{saved[q].answer}</p>
+          <p class="ask-from">{saved[q].sources.length ? <>From: {saved[q].sources.map((s, i) => <>{i > 0 && ', '}<a href={s.link}>{s.label}</a></>)}</> : 'No source found, so no guess'}</p>
+        </div>
+      ))}
+    </div>
+    <div class="ask-chips needs-js">{agent.suggestions.map((q) => <button type="button">{q}</button>)}</div>
+    <form class="ask-form needs-js">
+      <input name="question" aria-label="Your question" placeholder={agent.placeholder} data-short={agent.placeholderShort} maxlength="300" autocomplete="off" enterkeyhint="send" required />
+      <button class="btn">Send</button>
+    </form>
+    <p class="ask-note needs-js">Runs on Groq. Please don’t share anything private.</p>
+  </div>
+  <script type="application/json" data-saved set:html={JSON.stringify(saved).replaceAll('<', '\\u003c')} />
+</Scene>
+<script>
+  import '../stage/ask';
+</script>

@@ -1,0 +1,155 @@
+{
+ "version": "c9e8c0cd7bfbba14",
+ "answers": {
+  "What did Mohamed Amine build at Attijari bank?": {
+   "steps": [
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "2 relevant"
+    ],
+    [
+     "Generate",
+     "answer written"
+    ],
+    [
+     "GradeAnswer",
+     "passed"
+    ]
+   ],
+   "answer": "Mohamed Amine built MoneyPersona during his summer internship at Attijari bank Tunisie. It turns transactions into a financial persona using a LangGraph pipeline served with FastAPI and backed by Python, MongoDB and Groq.",
+   "sources": [
+    {
+     "label": "LinkedIn profile",
+     "link": "https://www.linkedin.com/in/sassi-mohamed-amine"
+    },
+    {
+     "label": "MoneyPersona",
+     "link": "#moneypersona"
+    }
+   ]
+  },
+  "Who is Mohamed Amine’s favourite singer?": {
+   "steps": [
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "0 relevant"
+    ],
+    [
+     "RewriteQuery",
+     "new query written"
+    ],
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "0 relevant"
+    ],
+    [
+     "NoAnswer",
+     ""
+    ]
+   ],
+   "answer": "I couldn’t find that in what I was given. The contact section is the best place to ask.",
+   "sources": []
+  },
+  "Which projects use RAG?": {
+   "steps": [
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "2 relevant"
+    ],
+    [
+     "Generate",
+     "answer written"
+    ],
+    [
+     "GradeAnswer",
+     "passed"
+    ]
+   ],
+   "answer": "The projects that use RAG are Self-Correcting RAG and StudentChatBot.",
+   "sources": [
+    {
+     "label": "All projects",
+     "link": "#work"
+    },
+    {
+     "label": "Self-Correcting RAG repo",
+     "link": "https://github.com/Mohamed-Amine-Sassi/SelfCorrectingRAG"
+    },
+    {
+     "label": "StudentChatBot repo",
+     "link": "https://github.com/Mohamed-Amine-Sassi/StudentChatBot"
+    }
+   ]
+  },
+  "What does the course cover?": {
+   "steps": [
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "1 relevant"
+    ],
+    [
+     "Generate",
+     "answer written"
+    ],
+    [
+     "GradeAnswer",
+     "passed"
+    ]
+   ],
+   "answer": "The course starts with building a chatbot and then progresses through Retrieval‑Augmented Generation, LangChain and LangGraph. It is a year‑long program taught at the Microsoft ISSAT Sousse club.",
+   "sources": [
+    {
+     "label": "Teaching",
+     "link": "#teaching"
+    }
+   ]
+  },
+  "How do I get in touch?": {
+   "steps": [
+    [
+     "Retrieve",
+     "6 facts found"
+    ],
+    [
+     "GradeDocuments",
+     "1 relevant"
+    ],
+    [
+     "Generate",
+     "answer written"
+    ],
+    [
+     "GradeAnswer",
+     "passed"
+    ]
+   ],
+   "answer": "You can reach Mohamed Amine Sassi via email at sssmouhamedamine@gmail.com, on LinkedIn at https://www.linkedin.com/in/sassi-mohamed-amine, or on GitHub at https://github.com/Mohamed-Amine-Sassi.",
+   "sources": [
+    {
+     "label": "Contact",
+     "link": "#contact"
+    }
+   ]
+  }
+ }
+}

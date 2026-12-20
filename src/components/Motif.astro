@@ -1,0 +1,22 @@
+---
+// The painting on a tile. A project without a `motif` gets "layers", so it never needs custom art.
+interface Props { name?: string; rim: 'cobalt' | 'green' }
+const { name = 'layers', rim } = Astro.props;
+const K = 'var(--cobalt)', N = 'var(--green)', O = 'var(--ochre)', R = 'var(--glaze-red)', W = 'var(--tile)';
+const line = (d: string, c: string, w: number) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const box = (x: number, y: number, w: number, h: number, r: number, c: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const dot = (x: number, y: number, r: number, c: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const fill = (d: string, c: string, more = '') => `<path d="${d}" fill="${c}" ${more}/>`;
+const art: Record<string, string> = {
+  document: box(78, 52, 84, 116, 8, K) + line('M94 76H146M94 96H146M94 116H146M94 136H120', W, 7) + box(122, 132, 74, 52, 14, R) + fill('M140 180L138 206L164 182Z', R) + [142, 159, 176].map((x) => dot(x, 158, 5, W)).join(''),
+  scan: line('M90 70H60V100M166 70H196V100M90 186H60V156M166 186H196V156', N, 11) + box(84, 94, 88, 68, 8, K) + line('M98 114H156M98 130H140', W, 7) + line('M50 148H206', R, 8),
+  dumbbell: box(88, 118, 80, 20, 4, K) + box(60, 82, 24, 92, 9, N) + box(172, 82, 24, 92, 9, N) + box(42, 102, 14, 52, 7, R) + box(200, 102, 14, 52, 7, R),
+  harvest: dot(128, 82, 26, R) + [-2, -1, 0, 1, 2].map((j) => fill(`M128 208Q${108 + j * 44} 160 ${128 + j * 36} 118Q${150 + j * 44} 170 128 208`, j % 2 ? N : K)).join(''),
+  chat: box(54, 66, 104, 66, 18, N) + fill('M76 126L72 156L104 130Z', N) + box(100, 118, 104, 66, 18, K) + fill('M182 178L188 208L156 182Z', K),
+  flower: [0, 1, 2, 3, 4, 5, 6, 7].map((j) => fill('M0 0Q26 -44 0 -84Q-26 -44 0 0', j % 2 ? K : N, `transform="translate(128 128) rotate(${j * 45})"`)).join('') + dot(128, 128, 20, O) + dot(128, 128, 9, R),
+  layers: [K, N, O, K].map((c, j) => fill(`M128 ${134 - j * 28}L200 ${168 - j * 28}L128 ${202 - j * 28}L56 ${168 - j * 28}Z`, c)).join('') + dot(128, 66, 17, R),
+  terminal: line('M80 84L122 128L80 172', N, 12) + line('M136 172H188', R, 12) + dot(170, 96, 20, K),
+};
+const corners = [[0, 0], [256, 0], [0, 256], [256, 256]].map(([x, y]) => dot(x, y, 50, `var(--${rim})`) + dot(x, y, 36, W) + dot(x, y, 24, O)).join('');
+---
+<svg viewBox="0 0 256 256" aria-hidden="true" set:html={corners + art[name]} />

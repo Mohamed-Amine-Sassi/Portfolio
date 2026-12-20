@@ -1,0 +1,50 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Rag from '../components/Rag.astro';
+import Gig from '../components/Gig.astro';
+import Money from '../components/Money.astro';
+import Tiles from '../components/Tiles.astro';
+import Teach from '../components/Teach.astro';
+import Story from '../components/Story.astro';
+import Ask from '../components/Ask.astro';
+import Contact from '../components/Contact.astro';
+import StageLoader from '../stage/StageLoader';
+
+const entry = await getEntry('profile', 'profile');
+if (!entry) throw new Error('content/profile/profile.yaml is missing');
+const me = entry.data;
+const project = async (id: string) => {
+  const p = await getEntry('projects', id);
+  if (!p) throw new Error(`content/projects/${id}.yaml is missing`);
+  return p.data;
+};
+const rag = await project('self-correcting-rag');
+const gig = await project('gig-scanner');
+const money = await project('moneypersona');
+const course = (await getEntry('teaching', 'course'))!.data;
+const { milestones } = (await getEntry('timeline', 'timeline'))!.data;
+const agent = (await getEntry('agent', 'agent'))!.data;
+const others = (await getCollection('projects', (p) => !p.data.machine)).map((p) => p.data);
+---
+<Base title={`${me.name}, AI engineer`} description={me.intro}>
+  <a class="skip" href="#main">Skip to content</a>
+  <Nav name={me.name} />
+  <main id="main">
+    <Hero me={me} />
+    <Rag project={rag} />
+    <Gig project={gig} />
+    <Money project={money} />
+    <Tiles projects={others} github={me.github} />
+    <Teach course={course} />
+    <Story me={me} milestones={milestones} />
+    <Ask agent={agent} />
+    <Contact me={me} />
+  </main>
+  <div class="stage-layer" aria-hidden="true"><StageLoader client:idle /></div>
+  <script>
+    import '../stage/scroll';
+  </script>
+</Base>

@@ -1,0 +1,10 @@
+name: FarmMarket
+description: A marketplace linking farmers and buyers
+details: >-
+  Farmers list products with a photo, price and category, and can edit or remove them. Buyers browse the products and
+  open the contact details of the farmer. Each role has its own dashboard.
+tech: [React, TypeScript, Express, MongoDB, Passport, Docker]
+date: 2025-10
+github: https://github.com/Mohamed-Amine-Sassi/FarmMarket
+motif: harvest
+order: 4

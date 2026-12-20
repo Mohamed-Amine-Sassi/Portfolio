@@ -1,0 +1,50 @@
+name: Self-Correcting RAG
+description: >-
+  It grades the chunks it retrieves, rewrites the query when retrieval fails, and checks that the
+  answer is grounded in the document. After three rewrites it admits it found nothing.
+short: >-
+  It grades what it retrieves, rewrites the query when retrieval fails, and checks the answer
+  against the document.
+github: https://github.com/Mohamed-Amine-Sassi/SelfCorrectingRAG
+machine: rag
+
+# Scores of the PLAIN baseline, from the README. They are not the self-correcting result.
+scores:
+  label: Plain RAG baseline, RAGAS on 50 questions
+  values:
+    - [0.85, faithfulness]
+    - [0.72, answer relevancy]
+    - [0.86, context precision]
+
+# Real recorded runs (screenshots docs/1.png and docs/2.png of the repo). The marble follows `steps`.
+# After changing the node order, run `npm run bake`.
+runs:
+  - question: Name four categories of tool types used by intelligent agents
+    steps:
+      - [Retrieve, 7 chunks found]
+      - [GradeDocuments, 0 relevant]
+      - [RewriteQuery, new query written]
+      - [Retrieve, 7 chunks found]
+      - [GradeDocuments, 1 relevant]
+      - [Generate, answer written]
+      - [GradeAnswer, passed]
+    answer:
+      - Medical databases
+      - Clinical decision support systems
+      - Advanced diagnostic algorithms
+      - Physical tools, machinery, or specialized equipment
+  - question: Give two examples of metrics tracked during reflective agent performance monitoring.
+    steps:
+      - [Retrieve, 7 chunks found]
+      - [GradeDocuments, 3 relevant]
+      - [Generate, answer written]
+      - [GradeAnswer, passed]
+    answer:
+      - User satisfaction levels with recommended itineraries, accommodations, activities, or transportation.
+      - Click-through rates of marketing campaigns.
+
+# Not shown on the page: facts for the chatbot.
+details: >-
+  It is a RAG system that answers questions about your own PDF. Its nodes are Retrieve, GradeDocuments, RewriteQuery,
+  Generate, GradeAnswer and NoAnswer. It was evaluated with RAGAS, and a Streamlit app shows each step live.
+tech: [Python, LangGraph, Groq, RAGAS, Streamlit]

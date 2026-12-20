@@ -1,0 +1,16 @@
+---
+// A section with a machine behind its text. The page's single canvas draws into `.scene-pin`.
+interface Props { id: string; scene: string; flood: string; tone: 'dark' | 'light'; drive: 'pin' | 'enter'; eager?: boolean }
+const { id, scene, flood, tone, drive, eager = false } = Astro.props;
+---
+<section id={id} class={`scene drive-${drive}`} data-scene={scene} data-tone={tone} data-drive={drive} style={`--flood:var(--${flood})`}>
+  <div class="scene-pin">
+    <div class="stage" aria-hidden="true">
+      <picture class="poster">
+        <source media="(max-aspect-ratio: 1/1)" srcset={`/posters/${scene}-tall.webp`} />
+        <img src={`/posters/${scene}-wide.webp`} alt="" decoding="async" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+      </picture>
+    </div>
+    <slot />
+  </div>
+</section>

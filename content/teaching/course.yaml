@@ -1,0 +1,10 @@
+# The course. Adding a topic adds a step to the staircase: edit, then `npm run bake` and `npm run posters`.
+heading: I teach it too.
+text: A year-long course at the Microsoft ISSAT Sousse club. It starts with building a chatbot and works up to RAG, LangChain and LangGraph.
+since: 2026-11
+# shape: horn, books, chain, graph or twist (the default)
+topics:
+  - { name: Chatbot, shape: horn }
+  - { name: RAG, shape: books }
+  - { name: LangChain, shape: chain }
+  - { name: LangGraph, shape: graph }

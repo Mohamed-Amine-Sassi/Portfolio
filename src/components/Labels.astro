@@ -1,0 +1,13 @@
+---
+// Node names pinned to the machine. Positions come from the bake, so no script is needed.
+type Spots = Record<string, number[]>;
+interface Props { baked: { wide: Spots; tall: Spots }; on?: string }
+const { baked, on } = Astro.props;
+const labels = Object.entries(baked.wide).map(([node, [x, y]]) => {
+  const [tx, ty] = baked.tall[node];
+  return { node, style: `--x:${x};--y:${y};--tx:${tx};--ty:${ty}`, edge: tx < -0.4 ? 'edge-l' : tx > 0.4 ? 'edge-r' : '' };
+});
+---
+<div class="frame" aria-hidden="true">
+  {labels.map((l) => <span class:list={['label', l.edge, { on: l.node === on }]} data-node={l.node} style={l.style}>{l.node}</span>)}
+</div>

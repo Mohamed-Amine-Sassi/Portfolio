@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+interface Props { me: CollectionEntry<'profile'>['data'] }
+const { me } = Astro.props;
+---
+<Scene id="contact" scene="end" flood="red" tone="light" drive="enter">
+  <div class="end-copy">
+    <h2>{me.contactHeading}</h2>
+    <p>{me.contactText}</p>
+  </div>
+  <div class="end-reach">
+    <a class="end-email" href={`mailto:${me.email}`}>{me.email}</a>
+    <div class="actions">
+      <a class="btn wide-only" href={`mailto:${me.email}`}>Write an email</a>
+      <button class="btn btn-line end-number needs-js" type="button">Show number</button>
+      <a class="btn btn-line" href={me.linkedin}>LinkedIn</a>
+      <a class="btn btn-line" href={me.github}>GitHub</a>
+    </div>
+    <p class="end-status" role="status"></p>
+  </div>
+</Scene>
+<script>
+  // The number is never in the page: it is asked for on click (api/phone.ts).
+  const button = document.querySelector<HTMLButtonElement>('.end-number')!, status = document.querySelector('.end-status')!;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const res = await fetch('/api/phone', { method: 'POST', headers: { 'x-portfolio': '1' } });
+      if (!res.ok) throw new Error(String(res.status));
+      const { number } = (await res.json()) as { number: string };
+      const a = document.createElement('a');
+      a.className = button.className;
+      a.href = `tel:${number.replace(/[^+\d]/g, '')}`;
+      a.textContent = number;
+      button.replaceWith(a);
+      a.focus({ preventScroll: true });
+    } catch {
+      button.disabled = false;
+      status.textContent = 'The number is not available right now. Please write me an email.';
+    }
+  });
+</script>

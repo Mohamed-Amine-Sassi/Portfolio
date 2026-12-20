@@ -1,0 +1,82 @@
+{
+ "wide": {
+  "FetchFeatures": [
+   -0.3979,
+   -0.2012
+  ],
+  "ClassifyPersona": [
+   -0.1067,
+   -0.1256
+  ],
+  "ColdStartPersona": [
+   -0.1877,
+   0.2662
+  ],
+  "EnrichContext": [
+   0.073,
+   -0.059
+  ],
+  "GenerateNarrative": [
+   0.2409,
+   0.2924
+  ],
+  "GenerateVisualSpec": [
+   0.3857,
+   0.457
+  ]
+ },
+ "tall": {
+  "FetchFeatures": [
+   -0.248,
+   -0.0885
+  ],
+  "ClassifyPersona": [
+   0.1098,
+   -0.0172
+  ],
+  "ColdStartPersona": [
+   -0.2531,
+   0.1042
+  ],
+  "EnrichContext": [
+   0.2455,
+   0.0398
+  ],
+  "GenerateNarrative": [
+   0.1581,
+   0.2395
+  ],
+  "GenerateVisualSpec": [
+   0.3227,
+   0.3389
+  ]
+ },
+ "clips": [
+  {
+   "seconds": 9.38,
+   "marks": [
+    [
+     "FetchFeatures",
+     0
+    ],
+    [
+     "ClassifyPersona",
+     1.68
+    ],
+    [
+     "EnrichContext",
+     5.09
+    ],
+    [
+     "GenerateNarrative",
+     6.74
+    ],
+    [
+     "GenerateVisualSpec",
+     8.28
+    ]
+   ],
+   "rest": 3.53
+  }
+ ]
+}

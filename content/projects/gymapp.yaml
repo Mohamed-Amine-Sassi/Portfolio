@@ -1,0 +1,10 @@
+name: GymApp
+description: Gym management with JWT authentication
+details: >-
+  An admin signs in, adds members, renews or deletes subscriptions, and sees which subscriptions have ended. Access and
+  refresh tokens protect the member routes. It runs with Docker Compose, and GitHub Actions runs the server tests.
+tech: [React, TypeScript, Express, MongoDB, JWT, Docker, GitHub Actions, Jest]
+date: 2025-11
+github: https://github.com/Mohamed-Amine-Sassi/GymApp
+motif: dumbbell
+order: 3

@@ -1,0 +1,10 @@
+name: ChatApp
+description: Chat with rooms, containerised with Docker
+details: >-
+  Visitors pick a name, join a room and exchange messages live over Socket.IO. The server also broadcasts how many people
+  are connected.
+tech: [React, TypeScript, Socket.IO, Express, Docker]
+date: 2025-11
+github: https://github.com/Mohamed-Amine-Sassi/ChatApp
+motif: chat
+order: 5

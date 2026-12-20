@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+import baked from '../stage/baked/story.json';
+interface Props { me: CollectionEntry<'profile'>['data']; milestones: CollectionEntry<'timeline'>['data']['milestones'] }
+const { me, milestones } = Astro.props;
+const wide = Object.values(baked.wide), tall = Object.values(baked.tall);
+if (wide.length !== milestones.length) throw new Error('content/timeline/timeline.yaml changed. Run `npm run bake`, then `npm run posters`.');
+---
+<Scene id="about" scene="story" flood="sky" tone="dark" drive="pin">
+  <div class="story-copy">
+    <h2>About me</h2>
+    <div class="story-long">{me.about.map((t) => <p>{t}</p>)}</div>
+    <p class="story-short">{me.aboutShort}</p>
+  </div>
+  <ol class="frame story-line">
+    {milestones.map((m, i) => (
+      <li data-node={i} style={`--x:${wide[i][0]};--y:${wide[i][1]};--tx:${tall[i][0]};--ty:${tall[i][1]}`}>
+        <b>{m.date}</b> {m.short ? <><span class="wide-only">{m.text}</span><span class="tall-only">{m.short}</span></> : m.text}
+      </li>
+    ))}
+  </ol>
+  <div class="story-facts">
+    <h3>Certified</h3>
+    <ul>{me.certificates.map((c) => <li>{c}</li>)}</ul>
+    <h3>Languages</h3>
+    <p>{me.languages.join(', ')}</p>
+  </div>
+</Scene>
+<script>
+  import baked from '../stage/baked/story.json';
+  import { trace } from '../stage/trace';
+  trace('story', baked);
+</script>

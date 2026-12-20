@@ -4,10 +4,12 @@ onnxruntime and tokenizers would run the same model, but they take over 100 MB, 
 The weights come from scripts/minilm.py.
 """
 import math
+import os
 import unicodedata
 from pathlib import Path
 
-import numpy as np
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # sums this small only get slower when split over many cores
+import numpy as np  # noqa: E402
 
 MODEL = Path(__file__).resolve().parent / "model"
 LAYERS, HEADS, MAX = 6, 12, 256

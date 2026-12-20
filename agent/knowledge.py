@@ -6,10 +6,9 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
 import yaml
 
-from .embed import MiniLM
+from .embed import MiniLM, np  # embed sets up numpy, so it goes first
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"

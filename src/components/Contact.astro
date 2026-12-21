@@ -4,7 +4,7 @@ import Scene from './Scene.astro';
 interface Props { me: CollectionEntry<'profile'>['data'] }
 const { me } = Astro.props;
 ---
-<Scene id="contact" scene="end" flood="red" tone="light" drive="enter">
+<Scene id="contact" scene="end" flood="night" tone="light" drive="enter">
   <div class="end-copy">
     <h2>{me.contactHeading}</h2>
     <p>{me.contactText}</p>

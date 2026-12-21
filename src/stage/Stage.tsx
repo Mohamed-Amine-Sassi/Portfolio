@@ -9,6 +9,8 @@ import { getPose, onPose, REST } from './progress';
 
 // scripts/posters.mjs asks for spare room around the frame (dev server only).
 const room = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('room')) : 0;
+// And for the hero without the marble in its bowl.
+const without = import.meta.env.DEV ? new URLSearchParams(location.search).get('without') : null;
 
 class Actor {
   readonly scene = new THREE.Scene();
@@ -60,6 +62,7 @@ class Actor {
       this.cam.updateProjectionMatrix();
     }
     this.machine!.move(room ? REST[this.name] : getPose(this.name));
+    if (without) this.machine!.hide(Number(without));
     const y = height - r.bottom;
     gl.setViewport(0, y, r.width, r.height);
     gl.setScissor(0, y, r.width, r.height);

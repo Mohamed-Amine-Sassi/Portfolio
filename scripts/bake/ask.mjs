@@ -1,5 +1,5 @@
 // Section 8: the clay-pot robot. Geometry from the approved preview 08.
-import { World, C, V, THREE, drop, hop } from './kit.mjs';
+import { FLOOD, SHADOW, World, C, V, THREE, drop, hop } from './kit.mjs';
 
 const r = 0.5;
 
@@ -9,19 +9,19 @@ export function ask() {
     if (i < 4 || i >= A.length - 1) return [a];
     const n = A[i + 1], p = A[i - 1], m = A[i + 2] || n;
     return Array.from({ length: 8 }, (_, k) => { const t = k / 8, f = (j) => 0.5 * (2 * a[j] + (n[j] - p[j]) * t + (2 * p[j] - 5 * a[j] + 4 * n[j] - m[j]) * t * t + (-p[j] + 3 * a[j] - 3 * n[j] + m[j]) * t * t * t); return [f(0), f(1)]; });
-  }), C.ochre, V(0, 0, 0), 96);
-  for (const [y, R, c] of [[0.95, 1.95, C.green], [1.3, 2.15, C.white], [4.75, 1.75, C.green], [5.08, 1.52, C.white]]) W.add(new THREE.TorusGeometry(R, 0.11, 16, 96), c, V(0, y, 0), [Math.PI / 2, 0, 0]);
+  }), C.brass, V(0, 0, 0), 96);
+  for (const [y, R, c] of [[0.95, 1.95, C.steel], [1.3, 2.15, C.porcelain], [4.75, 1.75, C.steel], [5.08, 1.52, C.porcelain]]) W.add(new THREE.TorusGeometry(R, 0.11, 16, 96), c, V(0, y, 0), [Math.PI / 2, 0, 0]);
   for (const q of [-1, 1]) {
     const a = 0.32 + q * 0.36, d = V(Math.sin(a), 0, Math.cos(a)).multiplyScalar(2.12).setY(3.35);
-    W.add(new THREE.SphereGeometry(0.6, 48, 36), C.white, d);
+    W.add(new THREE.SphereGeometry(0.6, 48, 36), C.porcelain, d);
     W.add(new THREE.SphereGeometry(0.32, 40, 30), C.ink, d.clone().addScaledVector(V(Math.sin(a + 0.16), 0.06, Math.cos(a + 0.16)), 0.38));
   }
   const horn = V(1.75, 2.25, 1.25), out = V(0.86, 0.2, 0.46).normalize();
   const wall = (o, up) => Array.from({ length: 41 }, (_, i) => { const t = i / 40; return [o + 1.05 * t ** 3, t * 2 + up]; });
   const tilt = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), out));
-  W.lathe([...wall(0.26, 0), ...wall(0.16, 0.03).reverse()], C.red, horn, 56, [tilt.x, tilt.y, tilt.z]);
-  W.chunks(-3.5, 0, 0.2, C.white, C.green, 5);
-  W.chunks(-3.9, 0, -2, C.sky, C.white, 3);
+  W.lathe([...wall(0.26, 0), ...wall(0.16, 0.03).reverse()], C.rust, horn, 56, [tilt.x, tilt.y, tilt.z]);
+  W.chunks(-3.5, 0, 0.2, C.porcelain, C.steel, 5);
+  W.chunks(-3.9, 0, -2, C.mist, C.porcelain, 3);
 
   const home = V(0, 6.95, 0);
   // A lap of the funnel. The page repeats it for as long as the graph is thinking.
@@ -41,7 +41,7 @@ export function ask() {
       ]],
     ],
     anchors: { step: [0, 8.25, 0] }, tallAnchors: { step: [4.7, 6.95, 0] },
-    shadow: ['#040828', 0.62], glass: [1, 1, 1],
-    floor: { x: [-13, 26], z: [-15, 13] }, sun: [-9, 16, 9], flood: '#141F66',
+    shadow: SHADOW.dark, glass: [1, 1, 1],
+    floor: { x: [-13, 26], z: [-15, 13] }, sun: [-9, 16, 9], flood: FLOOD.deep,
   };
 }

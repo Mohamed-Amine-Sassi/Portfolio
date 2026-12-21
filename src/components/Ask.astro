@@ -18,7 +18,7 @@ if (!fresh) console.warn('Content changed: suggested questions will be answered 
 const saved: Record<string, Saved> = fresh ? recorded.answers : {};
 const examples = agent.examples.filter((q) => saved[q]);
 ---
-<Scene id="ask" scene="ask" flood="navy" tone="light" drive="enter">
+<Scene id="ask" scene="ask" flood="deep" tone="light" drive="enter">
   <Labels baked={baked} />
   <h2 class="ask-title">{agent.heading}</h2>
   <p class="ask-text">{agent.text}</p>

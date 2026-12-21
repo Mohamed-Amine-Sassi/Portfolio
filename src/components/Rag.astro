@@ -6,7 +6,7 @@ import baked from '../stage/baked/rag.json';
 interface Props { project: CollectionEntry<'projects'>['data'] }
 const { project: p } = Astro.props;
 ---
-<Scene id="work" scene="rag" flood="cobalt" tone="light" drive="enter">
+<Scene id="work" scene="rag" flood="deep" tone="light" drive="enter">
   <Labels baked={baked} />
   <div class="rag-copy">
     <h2>{p.name}</h2>

@@ -42,6 +42,7 @@ test('the lit tab follows the section, and the first page has none', async ({ pa
 test('on a phone the tabs are at the bottom and work', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.waitForFunction(() => !document.documentElement.classList.contains('intro')); // they slide in with the opening
   const box = (await page.locator('.tabs').boundingBox())!;
   expect(box.y).toBeGreaterThan(740);
   expect(box.y + box.height).toBeLessThan(844);

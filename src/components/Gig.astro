@@ -6,7 +6,7 @@ import baked from '../stage/baked/gig.json';
 interface Props { project: CollectionEntry<'projects'>['data'] }
 const { project: p } = Astro.props;
 ---
-<Scene id="gig-scanner" scene="gig" flood="green" tone="light" drive="enter">
+<Scene id="gig-scanner" scene="gig" flood="ivory" tone="dark" drive="enter">
   <Labels baked={baked} on="human_review" />
   <div class="gig-copy">
     <h2>{p.name}</h2>

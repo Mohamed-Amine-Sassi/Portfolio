@@ -1,0 +1,22 @@
+---
+// The opening: a marble drops in, its ripple reveals the machine, and it hops into the bowl.
+// Plain CSS (see "Opening" in base.css), shown only while <html> has the class `intro`. The script in Base.astro
+// decides that: once per visit, never with reduced motion or a link to a section, and any input ends it.
+import baked from '../stage/baked/hero.json';
+import patch from '../stage/baked/opening.json';
+import { inBowl, shots } from '../stage/cameras';
+
+const wide = inBowl.size(shots.hero.wide), tall = inBowl.size(shots.hero.tall);
+const [x, y] = baked.wide.Bowl, [tx, ty] = baked.tall.Bowl;
+const box = (b: number[]) => `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%`;
+// --big: how much larger the marble is while it falls (116 and 74 design pixels).
+const vars = `--wx:${x};--wy:${y};--wd:${wide.toFixed(4)};--wb:${(116 / 900 / wide).toFixed(2)};--tx:${tx};--ty:${ty};--td:${tall.toFixed(4)};--tb:${(74 / 844 / tall).toFixed(2)}`;
+---
+<div class="opening" aria-hidden="true" style={vars}>
+  <div class="op-bowl">
+    <div class="op-poster op-wide"><i style={`${box(patch.wide)};aspect-ratio:${patch.wide[3]};background-image:url(/posters/hero-bowl-wide.webp)`}></i></div>
+    <div class="op-poster op-tall"><i style={`${box(patch.tall)};aspect-ratio:${patch.tall[3]};background-image:url(/posters/hero-bowl-tall.webp)`}></i></div>
+  </div>
+  <i class="op-ring"></i><i class="op-ring op-late"></i>
+  <div class="op-x"><div class="op-y"><div class="op-ball"></div></div></div>
+</div>

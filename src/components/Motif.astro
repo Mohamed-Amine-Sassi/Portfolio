@@ -1,8 +1,8 @@
 ---
 // The painting on a tile. A project without a `motif` gets "layers", so it never needs custom art.
-interface Props { name?: string; rim: 'cobalt' | 'green' }
+interface Props { name?: string; rim: 'navy' | 'steel' }
 const { name = 'layers', rim } = Astro.props;
-const K = 'var(--cobalt)', N = 'var(--green)', O = 'var(--ochre)', R = 'var(--glaze-red)', W = 'var(--tile)';
+const K = 'var(--navy)', N = 'var(--steel)', O = 'var(--brass)', R = 'var(--glaze-red)', W = 'var(--tile)';
 const line = (d: string, c: string, w: number) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const box = (x: number, y: number, w: number, h: number, r: number, c: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
 const dot = (x: number, y: number, r: number, c: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;

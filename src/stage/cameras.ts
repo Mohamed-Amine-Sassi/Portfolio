@@ -43,3 +43,14 @@ export function fitFov(shot: Shot, aspect: number, frame: number) {
   if (aspect >= frame) return shot.fov;
   return (Math.atan((Math.tan((shot.fov * Math.PI) / 360) * frame) / aspect) * 360) / Math.PI;
 }
+
+/** The marble that waits in the hero's bowl. The opening lands its own marble exactly there. */
+export const inBowl = {
+  at: [0.2, 0.62, 6.2] as [number, number, number],
+  radius: 0.46,
+  /** Its diameter on screen, as a part of the frame's height. */
+  size({ from, to, fov }: Shot) {
+    const d = to.map((x, i) => x - from[i]), far = this.at.reduce((a, x, i) => a + (x - from[i]) * d[i], 0) / Math.hypot(...d);
+    return this.radius / far / Math.tan((fov * Math.PI) / 360);
+  },
+};

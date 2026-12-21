@@ -7,9 +7,9 @@ const { projects, github } = Astro.props;
 // New projects (no `order`) come first, newest first.
 const list = projects.toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0) || (b.date ?? '').localeCompare(a.date ?? ''));
 const tiles = [...list, { name: 'Everything else', description: 'All my public repositories on GitHub', github, motif: 'flower' }];
-const rims = ['cobalt', 'green', 'green', 'cobalt', 'green', 'cobalt'] as const;
+const rims = ['navy', 'steel', 'steel', 'navy', 'steel', 'navy'] as const;
 ---
-<section id="more" class="scene tiles" data-tone="dark" style="--flood:var(--ochre)">
+<section id="more" class="scene tiles" data-tone="dark" style="--flood:var(--ivory)">
   <div class="tiles-in">
     <h2>More projects</h2>
     <div class="marble" aria-hidden="true"><img src="/marble.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></div>

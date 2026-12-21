@@ -29,7 +29,7 @@ const { milestones } = (await getEntry('timeline', 'timeline'))!.data;
 const agent = (await getEntry('agent', 'agent'))!.data;
 const others = (await getCollection('projects', (p) => !p.data.machine)).map((p) => p.data);
 ---
-<Base title={`${me.name}, AI engineer`} description={me.intro}>
+<Base title={`${me.name}, AI engineer`} description={me.intro} opening>
   <a class="skip" href="#main">Skip to content</a>
   <Nav name={me.name} />
   <main id="main">

@@ -7,7 +7,7 @@ interface Props { course: CollectionEntry<'teaching'>['data'] }
 const { course: c } = Astro.props;
 if (c.topics.map((t) => t.name).join() !== Object.keys(baked.wide).join()) throw new Error('content/teaching/course.yaml changed. Run `npm run bake`, then `npm run posters`.');
 ---
-<Scene id="teaching" scene="teach" flood="green" tone="light" drive="pin">
+<Scene id="teaching" scene="teach" flood="night" tone="light" drive="pin">
   <Labels baked={baked} />
   <h2 class="teach-title">{c.heading}</h2>
   <p class="teach-text">{c.text}</p>

@@ -2,9 +2,9 @@
 interface Props { name: string }
 const links = [['Work', '#work'], ['Teaching', '#teaching'], ['About', '#about'], ['Contact', '#contact']];
 ---
-<header class="nav">
+<header class="nav" data-tone="light">
   <a class="nav-name" href="#top">{Astro.props.name}</a>
-  <nav class="tabs" aria-label="Main">
+  <nav class="tabs" aria-label="Main" data-tone="light">
     <span class="tabs-glass" aria-hidden="true"></span>
     <span class="tabs-drop" aria-hidden="true"></span>
     {links.map(([label, href]) => <a href={href}>{label}</a>)}

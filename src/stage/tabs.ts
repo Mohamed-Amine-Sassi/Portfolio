@@ -43,6 +43,7 @@ const leave = () => { over = undefined; slide(); };
 // A finger has no hover: without this the drop would stay on the last tab touched.
 if (matchMedia('(hover: hover)').matches) { bar.addEventListener('pointerover', enter); bar.addEventListener('pointerleave', leave); }
 addEventListener('scroll', look, { passive: true });
+addEventListener('intro-end', look); // during the opening the tabs are off the screen
 
 // Real refraction: the backdrop is pushed inwards near the rim. Only Chromium browsers can do this; the others keep the frosted glass.
 function bend() {

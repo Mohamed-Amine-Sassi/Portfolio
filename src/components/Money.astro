@@ -6,7 +6,7 @@ import baked from '../stage/baked/money.json';
 interface Props { project: CollectionEntry<'projects'>['data'] }
 const { project: p } = Astro.props;
 ---
-<Scene id="moneypersona" scene="money" flood="paper" tone="dark" drive="pin">
+<Scene id="moneypersona" scene="money" flood="night" tone="light" drive="pin">
   <Labels baked={baked} />
   <div class="money-copy">
     <h2>{p.name}</h2>

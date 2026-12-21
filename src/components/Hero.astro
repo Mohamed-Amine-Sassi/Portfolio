@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Opening from './Opening.astro';
 import Scene from './Scene.astro';
 import baked from '../stage/baked/hero.json';
 interface Props { me: CollectionEntry<'profile'>['data'] }
 const { me } = Astro.props;
 ---
-<Scene id="top" scene="hero" flood="ochre" tone="dark" drive="pin" eager>
+<Scene id="top" scene="hero" flood="night" tone="light" drive="pin" eager>
+  <Opening />
   <div class="frame">
     {me.stations.map(({ name, text, to }) => {
       const [x, y] = baked.wide[name], [tx, ty] = baked.tall[name];
@@ -13,7 +15,7 @@ const { me } = Astro.props;
     })}
   </div>
   <div class="hero-copy">
-    <h1>{me.headline}</h1>
+    <h1>{me.headline.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="word" style={`--i:${i}`}><span>{w}</span></span></>)}</h1>
     <p class="motto">{me.motto}</p>
     <p class="actions">
       <a class="btn" href="#work" data-follow>Follow the marble</a>

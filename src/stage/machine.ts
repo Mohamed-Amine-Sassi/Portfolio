@@ -186,6 +186,8 @@ export class Machine {
       this.light[r].set(at(3), at(4));
     });
   }
+  /** Take one marble away, with its shadow. */
+  hide(ball: number) { this.balls[ball].visible = false; this.uBall.value[ball].set(0, -99, 0); }
   dispose() { this.trash.forEach((x) => x.dispose()); }
 }
 

@@ -7,7 +7,7 @@ const { me, milestones } = Astro.props;
 const wide = Object.values(baked.wide), tall = Object.values(baked.tall);
 if (wide.length !== milestones.length) throw new Error('content/timeline/timeline.yaml changed. Run `npm run bake`, then `npm run posters`.');
 ---
-<Scene id="about" scene="story" flood="sky" tone="dark" drive="pin">
+<Scene id="about" scene="story" flood="ivory" tone="dark" drive="pin">
   <div class="story-copy">
     <h2>About me</h2>
     <div class="story-long">{me.about.map((t) => <p>{t}</p>)}</div>

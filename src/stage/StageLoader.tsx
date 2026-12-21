@@ -21,6 +21,12 @@ class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
 
 export default function StageLoader() {
   const [on, setOn] = useState(false);
-  useEffect(() => setOn(can3D()), []);
+  useEffect(() => {
+    // Starting the 3D would make the opening stutter, and the poster looks the same.
+    const start = () => setOn(can3D());
+    if (!document.documentElement.classList.contains('intro')) return start();
+    addEventListener('intro-end', start, { once: true });
+    return () => removeEventListener('intro-end', start);
+  }, []);
   return on ? <Fallback><Suspense fallback={null}><Stage /></Suspense></Fallback> : null;
 }

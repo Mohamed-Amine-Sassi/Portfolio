@@ -5,7 +5,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export { THREE };
-export const C = { ochre: '#F5B324', cobalt: '#2140B5', green: '#12705A', white: '#F4F5EF', red: '#F0402A', ink: '#101B52', sky: '#8DB4E8' };
+// Midnight and brass. C is for machines on a dark section, LIGHT for machines on an ivory one.
+export const C = { main: '#E9E2D2', brass: '#C79A4B', steel: '#5D7196', porcelain: '#F3EEE2', rust: '#8A3B32', ink: '#121A2C', mist: '#8EA3C4' };
+export const LIGHT = { ...C, main: '#2F4270' };
+export const FLOOD = { night: '#121A2C', deep: '#0D1322', ivory: '#EFE8DA' }; // same as in src/styles/base.css
+export const SHADOW = { dark: ['#04070E', 0.55], light: ['#3A2F1C', 0.36] };
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /** Flip a (near-)closed geometry if its faces point inwards. */

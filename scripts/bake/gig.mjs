@@ -1,6 +1,6 @@
 // Section 3: Gig Scanner's human_review gate, a close-up. Geometry from the approved preview 03.
 // Three drafts wait. Each decision is a clip: approve lifts the gate, discard tips the marble off the track.
-import { World, C, V, THREE, seat } from './kit.mjs';
+import { FLOOD, SHADOW, World, LIGHT, V, THREE, seat } from './kit.mjs';
 
 const r = 0.7;
 const smooth = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -20,7 +20,7 @@ export function gig() {
     for (let i = 0; i <= 4000; i++) { const q = full.getPointAt(i / 4000).distanceTo(p); if (q < d) { d = q; best = i / 4000; } }
     return best;
   };
-  const cv = W.track(pts, C.white, { ro: 0.95, ri: 0.78, pillars: [0.2, 0.4, 0.9].map(find), pc: C.ochre, step: 0.2 });
+  const cv = W.track(pts, LIGHT.main, { ro: 0.95, ri: 0.78, pillars: [0.2, 0.4, 0.9].map(find), pc: LIGHT.brass, step: 0.2 });
   const gateAt = find(0.665), p = cv.getPointAt(gateAt), tg = cv.getTangentAt(gateAt), ry = Math.atan2(-tg.z, tg.x);
   const frame = new THREE.Object3D();
   frame.position.copy(p);
@@ -30,19 +30,19 @@ export function gig() {
     const local = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...rot)).setPosition(...pos);
     W.put(geo, color, (o) => frame.matrixWorld.clone().multiply(local).decompose(o.position, o.quaternion, o.scale), mover);
   };
-  for (const s of [-1, 1]) put(new THREE.CapsuleGeometry(0.24, 6.2, 8, 28, 20), C.ochre, [0, -0.2, s * 1.45]);
-  put(new THREE.CapsuleGeometry(0.3, 2.9, 8, 28, 10), C.ochre, [0, 3.05, 0], [Math.PI / 2, 0, 0]);
+  for (const s of [-1, 1]) put(new THREE.CapsuleGeometry(0.24, 6.2, 8, 28, 20), LIGHT.brass, [0, -0.2, s * 1.45]);
+  put(new THREE.CapsuleGeometry(0.3, 2.9, 8, 28, 10), LIGHT.brass, [0, 3.05, 0], [Math.PI / 2, 0, 0]);
   const stop = W.mover();
-  put(new THREE.CylinderGeometry(1.02, 1.02, 0.2, 56), C.red, [0, 0.42, 0], [0, 0, Math.PI / 2], stop);
-  put(new THREE.CylinderGeometry(0.09, 0.09, 2.2, 16, 8), C.white, [0, 2.1, 0], [0, 0, 0], stop);
+  put(new THREE.CylinderGeometry(1.02, 1.02, 0.2, 56), LIGHT.rust, [0, 0.42, 0], [0, 0, Math.PI / 2], stop);
+  put(new THREE.CylinderGeometry(0.09, 0.09, 2.2, 16, 8), LIGHT.porcelain, [0, 2.1, 0], [0, 0, 0], stop);
 
-  W.puck(11, 1.35, 0.9, C.ochre, C.white, 1.9);
+  W.puck(11, 1.35, 0.9, LIGHT.brass, LIGHT.porcelain, 1.9);
   const letter = W.mover(), tilt = [-0.25, -0.35, 0];
   const at = (pos) => (o) => { o.position.set(...pos); o.rotation.set(...tilt); };
-  W.put(new THREE.BoxGeometry(2.1, 1.35, 0.14, 10, 8, 1), C.white, at([11, 2.1, 0.6]), letter);
+  W.put(new THREE.BoxGeometry(2.1, 1.35, 0.14, 10, 8, 1), LIGHT.porcelain, at([11, 2.1, 0.6]), letter);
   const sh = new THREE.Shape();
   sh.moveTo(-1.05, 0.68); sh.lineTo(1.05, 0.68); sh.lineTo(0, -0.18); sh.closePath();
-  W.put(new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02 }), C.cobalt, at([10.98, 2.12, 0.68]), letter);
+  W.put(new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02 }), LIGHT.main, at([10.98, 2.12, 0.68]), letter);
 
   const slot = [0.6, 0.515, 0.43].map(find);
   const on = (t) => seat(cv, t, r);
@@ -85,7 +85,7 @@ export function gig() {
     clips: [enter, ...[0, 1, 2].flatMap((k) => [approve(k), discard(k)])],
     anchors: { draft_pitch: [-10.3, 6.7, -3.4], human_review: [p.x - 0.4, p.y + 4.0, p.z], send_email: [11, 3.55, 0.6] },
     tallAnchors: { draft_pitch: [-5.2, 1.9, 0.8] },
-    shadow: ['#00271f', 0.55], glass: [1, 1, 1],
-    floor: { x: [-32, 24], z: [-20, 15] }, sun: [-9, 16, 9], flood: C.green,
+    shadow: SHADOW.light, glass: [1, 1, 1],
+    floor: { x: [-32, 24], z: [-20, 15] }, sun: [-9, 16, 9], flood: FLOOD.ivory,
   };
 }

@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Run from '../components/Run.astro';
 import Rag from '../components/Rag.astro';
 import Gig from '../components/Gig.astro';
 import Money from '../components/Money.astro';
@@ -34,10 +35,12 @@ const others = (await getCollection('projects', (p) => !p.data.machine)).map((p)
   <Nav name={me.name} />
   <main id="main">
     <Hero me={me} />
-    <Rag project={rag} />
-    <Gig project={gig} />
-    <Money project={money} />
-    <Tiles projects={others} github={me.github} />
+    <Run stops={[{ id: 'work', name: rag.name, flood: 'deep' }, { id: 'gig-scanner', name: gig.name, flood: 'ivory' }, { id: 'moneypersona', name: money.name, flood: 'night' }, { id: 'more', name: 'More projects', flood: 'ivory' }]}>
+      <Rag project={rag} />
+      <Gig project={gig} />
+      <Money project={money} />
+      <Tiles projects={others} github={me.github} />
+    </Run>
     <Teach course={course} />
     <Story me={me} milestones={milestones} />
     <Ask agent={agent} />

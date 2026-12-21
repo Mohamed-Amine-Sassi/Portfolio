@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { clashes, diff, goTo, hideText, shot, showPosters, sizes } from './helpers';
+import { clashes, diff, goTo, hideText, scrollToSection, shot, showPosters, sizes } from './helpers';
 
 for (const [id, scene, steps] of [['teaching', 'teach', ['Chatbot', 'RAG', 'LangChain', 'LangGraph']], ['about', 'story', ['0', '1', '2', '3', '4']]] as const) {
   test(`${id}: scrolling lights every step in order`, async ({ page }) => {
@@ -30,7 +30,7 @@ test('the lit tab follows the section, and the first page has none', async ({ pa
   const lit = page.locator('.tabs a[aria-current]');
   await expect(lit).toHaveCount(0);
   for (const [id, name] of [['gig-scanner', 'Work'], ['more', 'Work'], ['teaching', 'Teaching'], ['ask', 'About'], ['contact', 'Contact']]) {
-    await page.evaluate((id) => scrollTo(0, document.getElementById(id)!.offsetTop + 2), id);
+    await scrollToSection(page, id);
     await expect(lit).toHaveText([name]);
     await expect.poll(() => page.evaluate(() => {
       const a = document.querySelector('.tabs a[aria-current]')!.getBoundingClientRect(), d = document.querySelector('.tabs-drop')!.getBoundingClientRect();

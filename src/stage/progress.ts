@@ -5,7 +5,7 @@ import story from './baked/story.json';
 
 export type Pose = { clip: number; p: number };
 /** The pose shown in the poster of each scene. */
-export const REST: Record<string, Pose> = { hero: { clip: 0, p: 0 }, rag: { clip: 0, p: 1 }, gig: { clip: 0, p: 1 }, money: { clip: 0, p: money.clips[0].rest / money.clips[0].seconds }, teach: { clip: 0, p: 0 }, story: { clip: 0, p: story.clips[0].rest / story.clips[0].seconds }, ask: { clip: 0, p: 1 }, end: { clip: 0, p: 1 } };
+export const REST: Record<string, Pose> = { hero: { clip: 0, p: 0 }, rag: { clip: 0, p: 1 }, gig: { clip: 0, p: 1 }, money: { clip: 0, p: money.clips[0].rest! / money.clips[0].seconds }, teach: { clip: 0, p: 0 }, story: { clip: 0, p: story.clips[0].rest / story.clips[0].seconds }, ask: { clip: 0, p: 1 }, end: { clip: 0, p: 1 } };
 
 const poses = new Map<string, Pose>();
 const listeners = new Set<() => void>();

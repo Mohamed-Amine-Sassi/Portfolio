@@ -1,11 +1,10 @@
 // Section 3: Gig Scanner's human_review gate, a close-up. Geometry from the approved preview 03.
 // Three drafts wait. Each decision is a clip: approve lifts the gate, discard tips the marble off the track.
-import { FLOOD, SHADOW, World, LIGHT, V, THREE, seat } from './kit.mjs';
+import { FLOOD, SHADOW, World, LIGHT, V, THREE, seat, AWAY, lift, land } from './kit.mjs';
 
 const r = 0.7;
 const smooth = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 const ramp = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const AWAY = V(0, -60, 0);
 
 export function gig() {
   const W = new World();
@@ -79,10 +78,21 @@ export function gig() {
   };
   const enter = [...slot.map((s, b) => timed(1, (t) => on(s - 0.2 * (1 - t) * (1 + b * 0.12)))), timed(1, () => V(0, 0, 0)), timed(1, () => V(0, 0, 0))];
 
+  // The marble from the last project lands on the track and becomes the first draft; the other two follow it in.
+  const still = timed(1, () => V(0, 0, 0)), touch = find(0.17), IN = on(touch).add(V(0.4, 3.4, 0.6)), OUT = on(slot[0]).add(V(0.4, 3.8, 3));
+  const arrive = [
+    [...land(IN, on(touch), 0.35), { at: (u) => on(touch + (slot[0] - touch) * (u + 0.35 * u * (1 - u))), time: 0.65 }],
+    ...[1, 2].map((b) => timed(1, (t) => on(slot[b] - 0.34 * (1 - smooth(0.4, 1, t)) * (1 + b * 0.12)))), still, still,
+  ];
+  // It leaves from the front of the queue, before the gate: nothing passes the gate without a decision.
+  const leave = (k) => [...[0, 1, 2].map((b) => (b < k ? timed(1, () => AWAY) : b > k ? timed(1, () => on(slot[b - k])) : lift(on(slot[0]), OUT, 1))), still, still];
+
   return {
     world: W, radius: r, balls: 3,
     // 0: the drafts roll in. Then approve and discard for the first, second and third draft.
-    clips: [enter, ...[0, 1, 2].flatMap((k) => [approve(k), discard(k)])],
+    // 7: the marble arrives from the last project. 8 to 10: it leaves for the next, with none, one or two decided.
+    clips: [enter, ...[0, 1, 2].flatMap((k) => [approve(k), discard(k)]), arrive, leave(0), leave(1), leave(2)],
+    hand: { in: IN, out: OUT },
     anchors: { draft_pitch: [-10.3, 6.7, -3.4], human_review: [p.x - 0.4, p.y + 4.0, p.z], send_email: [11, 3.55, 0.6] },
     tallAnchors: { draft_pitch: [-5.2, 1.9, 0.8] },
     shadow: SHADOW.light, glass: [1, 1, 1],

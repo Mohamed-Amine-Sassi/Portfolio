@@ -2,7 +2,7 @@
 // Marble routes are built from the recorded runs in content/projects/self-correcting-rag.yaml.
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { FLOOD, SHADOW, World, C, V, seat, ride, drop } from './kit.mjs';
+import { FLOOD, SHADOW, World, C, V, seat, ride, drop, lift } from './kit.mjs';
 
 const r = 0.42;
 
@@ -28,6 +28,7 @@ export function rag() {
   const aq = W.tube([[A[0] + 0.2, A[1] + 0.5, A[2] - 1.1], [7.4, 5, -2.6], [5, 8.4, -4.6], [0, 10, -5.8], [-3.2, 9.6, -5.8], [Q[0] + 1, Q[1] + 0.8, Q[2] - 0.2]], C.brass, { rings: 15 });
   const an = W.tube([[A[0] - 0.5, A[1] + 0.5, A[2] + 1], [5.6, 4.1, 2.6], [3.6, 5.1, 2.5], [N[0] + 0.4, N[1] + 0.5, N[2] + 1]], C.brass, { rings: 5 });
 
+  const OUT = V(12.3, 4.4, 2.6);
   const at = { Retrieve: R, GradeDocuments: G, Generate: N, GradeAnswer: A, RewriteQuery: Q };
   const bowls = { END: V(E[0], 0.62, E[2]), NoAnswer: V(-1.2, 0.56, 5.5) };
   // The edges of the real graph (Correction/Graph.py).
@@ -35,11 +36,10 @@ export function rag() {
     'Retrieve>GradeDocuments': rg, 'GradeDocuments>Generate': gn, 'GradeDocuments>RewriteQuery': gq, 'GradeDocuments>NoAnswer': gx,
     'RewriteQuery>Retrieve': qr, 'Generate>GradeAnswer': na, 'GradeAnswer>END': ae, 'GradeAnswer>RewriteQuery': aq, 'GradeAnswer>Generate': an,
   };
-  const route = (steps) => {
+  const route = (steps, from) => {
     const names = steps.map(([n]) => n);
     if (names.at(-1) === 'GradeAnswer') names.push('END');
     const legs = [];
-    let from;
     names.forEach((name, i) => {
       if (bowls[name]) {
         legs.push({ ...drop(from, bowls[name], 0.35), node: name }, { at: () => bowls[name], time: 0.6 });
@@ -62,7 +62,12 @@ export function rag() {
   return {
     world: W, radius: r,
     // Clip 0 rolls into the approved still while the section scrolls in. Then one clip per recorded run.
-    clips: [[[ride(aq, 0.12, 0.46, r, 1)]], ...runs.map((run) => [route(run.steps)])],
+    // Last: scrolling carries the marble on from the still, around the graph to END, and out of the bowl to the next project.
+    clips: [[[ride(aq, 0.12, 0.46, r, 1)]], ...runs.map((run) => [route(run.steps)]), [[
+      ride(aq, 0.46, 1, r, 1.2), ...route(['RewriteQuery', 'Retrieve', 'GradeDocuments', 'Generate', 'GradeAnswer'].map((n) => [n]), seat(aq, 1, r)),
+      ...lift(bowls.END, OUT).map((l, i) => (i ? l : { ...l, node: 'leave' })),
+    ]]],
+    hand: { out: OUT },
     anchors: {
       Retrieve: [R[0] - 0.2, R[1] - 0.9, R[2] + 1.2], GradeDocuments: [G[0] - 0.9, G[1] - 1.0, G[2] + 1.2], Generate: [N[0], N[1] - 0.9, N[2] + 1.2],
       GradeAnswer: [A[0], A[1] - 0.9, A[2] + 1.2], RewriteQuery: [Q[0] - 0.3, Q[1] + 2.45, Q[2]], NoAnswer: [-1.2, -0.35, 6.9], END: [E[0] + 0.1, -0.35, E[2] + 1.6],

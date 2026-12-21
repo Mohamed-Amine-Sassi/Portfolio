@@ -5,7 +5,8 @@ export function trace(scene: string, { clips: [{ seconds, marks }] }: { clips: {
   const spots = [...document.querySelectorAll<HTMLElement>(`[data-scene="${scene}"] [data-node]`)];
   let lit: unknown = '';
   onPose(() => {
-    const t = getPose(scene).p * seconds;
+    // Other clips bring the marble in (1) and take it away (2).
+    const { clip, p } = getPose(scene), t = clip === 0 ? p * seconds : clip === 1 ? -1 : seconds;
     const node = marks.findLast(([, at]) => (at as number) <= t)?.[0];
     if (node === lit) return;
     lit = node;

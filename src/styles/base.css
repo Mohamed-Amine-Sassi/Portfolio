@@ -88,8 +88,9 @@ html:not(.js) .needs-js { display: none; }
 }
 .tabs-glass.bent { backdrop-filter: url('#lens'); }
 .tabs-glass { transition: background-color 0.2s; }
-.frosted .tabs-glass { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background-color: rgb(255 255 255 / 0.5); }
-.frosted[data-tone='light'] .tabs-glass { background-color: rgb(18 26 44 / 0.5); }
+.sideways .tabs.frosted[data-tone] .tabs-glass { --solid: 0.8; }
+.frosted .tabs-glass { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background-color: rgb(255 255 255 / var(--solid, 0.5)); }
+.frosted[data-tone='light'] .tabs-glass { background-color: rgb(18 26 44 / var(--solid, 0.5)); }
 .tabs-drop {
   z-index: 1; top: max(5px, 6 * var(--u)); bottom: max(5px, 6 * var(--u)); opacity: 0;
   background: radial-gradient(120% 90% at 50% 0, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.1) 60%, rgb(255 255 255 / 0.24));
@@ -224,6 +225,33 @@ html:not(.js) .needs-js { display: none; }
 @keyframes op-word { from { transform: translateY(125%); } }
 @keyframes op-rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes op-tabs { from { transform: translateY(var(--off)); } }
+
+/* The projects, side by side (src/stage/run.ts). Colours, canvas and text keep their order: the colours are a layer of their own. */
+.run-back, .run-steps, .run-ball { display: none; }
+.sideways {
+  .run { display: grid; }
+  .run-back, .run-view { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
+  .run-back { display: block; }
+  .run-view { z-index: 1; }
+  .run-rail { display: flex; height: 100%; will-change: transform; }
+  .run-rail > * { flex: 0 0 100%; min-width: 0; height: 100%; min-height: 0; }
+  .run .scene { background: none; }
+  .run .scene-pin { position: relative; height: 100%; }
+  .run .tiles { overflow: clip; }
+  .run .marble { visibility: hidden; }
+  .run .marble.here { visibility: visible; }
+  .run-ball { display: block; position: absolute; left: 0; top: 0; width: 320px; height: 320px; transform-origin: 0 0; visibility: hidden; pointer-events: none; will-change: transform; }
+  .run-ball.on { visibility: visible; }
+  .run-steps { position: absolute; left: 40%; top: max(10px, 22 * var(--u)); height: max(46px, 56 * var(--u)); translate: -50% 0; display: flex; align-items: center; color: var(--ink); font-size: max(13px, 15 * var(--u)); font-weight: 650; font-variant-numeric: tabular-nums; transition: color 0.2s, opacity 0.15s; }
+  .run-steps.cut:not(:focus-within) { opacity: 0; }
+  .run-steps[data-tone='light'] { color: var(--white); }
+  .run-steps a { display: grid; place-items: center; width: 34px; height: 100%; color: inherit; border-radius: 8px; }
+  .run-steps a:focus-visible { outline-offset: -6px; }
+  .run-steps i { width: 22px; height: 4px; border-radius: 9px; background: currentColor; opacity: 0.35; transition: opacity 0.2s, background-color 0.2s; }
+  .run-steps a:hover i { opacity: 0.7; }
+  .run-steps [aria-current] i { opacity: 1; background: var(--red); }
+  .run-steps span { margin-left: 8px; }
+}
 
 /* Shared by the project scenes */
 .scene[data-tone='light'] { --btn: var(--brass); --btn-text: var(--ink); }

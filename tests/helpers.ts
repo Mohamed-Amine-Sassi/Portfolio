@@ -7,8 +7,15 @@ export const diff = (a: Buffer, b: Buffer) => { let s = 0; for (let i = 0; i < a
 export const hideText = (page: Page) => page.addStyleTag({ content: '.nav,.scene-pin>:not(.stage){visibility:hidden!important}' });
 export const showPosters = (page: Page) => page.addStyleTag({ content: '.stage-layer{display:none}.stage.live .poster{visibility:visible!important}' });
 export const live = (page: Page, scene: string) => page.locator(`[data-scene=${scene}] .stage.live`).waitFor({ state: 'attached' });
+/** Where a section starts, and how much scrolling happens while it is on the screen. The projects lie sideways on wide screens. */
+export const place = (page: Page, id: string) => page.evaluate((id) => {
+  const s = document.getElementById(id)!;
+  return s.dataset.at ? { at: Number(s.dataset.at), stay: Number(s.dataset.stay) } : { at: s.getBoundingClientRect().top + scrollY, stay: s.offsetHeight - innerHeight };
+}, id);
+export const scrollToSection = async (page: Page, id: string, part = 0) => { const { at, stay } = await place(page, id); await page.evaluate((y) => scrollTo(0, y), at + stay * part); };
 export async function goTo(page: Page, id: string, scene: string) {
-  await page.evaluate((id) => scrollTo(0, document.getElementById(id)!.offsetTop + 2), id);
+  await scrollToSection(page, id);
+
   await live(page, scene);
   await page.waitForTimeout(1500);
 }

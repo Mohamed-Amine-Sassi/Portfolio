@@ -1,3 +1,5 @@
+import { isAt, isCut } from './run';
+
 // The glass menu: which tab is lit, the drop that slides to it, and the bent edges of the glass.
 const bar = document.querySelector<HTMLElement>('.tabs')!, drop = bar.querySelector<HTMLElement>('.tabs-drop')!, glass = bar.querySelector<HTMLElement>('.tabs-glass')!;
 const links = [...bar.querySelectorAll('a')], sections = [...document.querySelectorAll<HTMLElement>('.scene')];
@@ -29,13 +31,13 @@ function look() {
     here?.setAttribute('aria-current', 'true');
     slide();
   }
-  const r = bar.getBoundingClientRect(), y = r.top + r.height / 2;
-  const under = sections.find((s) => { const q = s.getBoundingClientRect(); return q.top <= y && q.bottom > y; });
+  const r = bar.getBoundingClientRect(), y = r.top + r.height / 2, x = r.left + r.width / 2;
+  const under = sections.find((s) => isAt(s, x, y));
   if (!under) return;
   if (bar.dataset.tone !== under.dataset.tone) bar.dataset.tone = under.dataset.tone;
   // Where text slides past behind the tabs, the glass turns frosted so they stay readable.
   const pin = under.querySelector('.scene-pin');
-  bar.classList.toggle('frosted', !pin || Math.abs(pin.getBoundingClientRect().top) > 24);
+  bar.classList.toggle('frosted', !pin || isCut(r, 0) || Math.abs(pin.getBoundingClientRect().top) > 24);
 }
 
 const enter = (e: Event) => { over = (e.target as Element).closest('a') ?? undefined; slide(); };

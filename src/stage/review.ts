@@ -53,5 +53,25 @@ function restart() {
   play(0, 1.1, 1.1, () => {}, () => {});
 }
 
+/** For the sideways track (run.ts), which moves the drafts when the visitor scrolls. */
+export const review = {
+  done: () => done,
+  busy: () => busy,
+  untouched: () => !done && !busy,
+  /** Ends an animation that is still running. */
+  settle() { cancelAnimationFrame(frame); if (busy) { busy = false; if (done === TOTAL) { yes.textContent = 'Start again'; no.hidden = true; } } },
+  /** Back to three waiting drafts. */
+  reset() {
+    if (!done && !busy) return;
+    cancelAnimationFrame(frame);
+    busy = false;
+    done = sent = 0;
+    yes.textContent = 'Approve';
+    no.hidden = false;
+    status.textContent = first;
+    light('human_review');
+  },
+};
+
 yes.addEventListener('click', () => decide(true));
 no.addEventListener('click', () => decide(false));

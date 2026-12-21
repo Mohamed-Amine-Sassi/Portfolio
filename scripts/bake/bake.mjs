@@ -28,7 +28,7 @@ const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 for (const [name, make] of Object.entries(scenes)) {
   if (only && only !== name) continue;
   const t0 = Date.now();
-  const { world, radius, clips, balls = clips[0].length, anchors, tallAnchors, shadow, glass, floor, sun, flood, marble } = make();
+  const { world, radius, clips, balls = clips[0].length, anchors, tallAnchors, shadow, glass, floor, sun, flood, marble, hand } = make();
   const solid = mergeGeometries(world.solids.map((s) => s.geometry));
   // What blocks light needs positions only, so painted parts (which also have a uv) can join in.
   const bare = (g) => { const c = g.clone(); c.deleteAttribute('uv'); return c; };
@@ -143,7 +143,12 @@ for (const [name, make] of Object.entries(scenes)) {
       for (const l of legs) { if (l.rest) rest = +(t + l.time / 2).toFixed(2); if (l.node) list.push([l.node, +t.toFixed(2)]); t += l.time; }
       return { seconds: +t.toFixed(2), marks: list, rest };
     });
-    writeFileSync(new URL(`../../src/stage/baked/${name}.json`, import.meta.url), JSON.stringify({ wide: project(shots[name].wide, WIDE, anchors), tall: project(shots[name].tall, TALL, { ...anchors, ...tallAnchors }), clips: marks }, null, 1));
+    // Where the marble is handed over between projects (wide screens only): x, y, and its size as a part of the frame's height.
+    const spots = hand && Object.fromEntries(Object.entries(hand).map(([k, p]) => {
+      const { from, to, fov } = shots[name].wide, eye = new THREE.Vector3(...from), look = new THREE.Vector3(...to).sub(eye).normalize();
+      return [k, [...project(shots[name].wide, WIDE, { p: p.toArray() }).p, +(radius / p.clone().sub(eye).dot(look) / Math.tan((fov * Math.PI) / 360)).toFixed(4)]];
+    }));
+    writeFileSync(new URL(`../../src/stage/baked/${name}.json`, import.meta.url), JSON.stringify({ wide: project(shots[name].wide, WIDE, anchors), tall: project(shots[name].tall, TALL, { ...anchors, ...tallAnchors }), clips: marks, hand: spots }, null, 1));
   }
 
   // Floor: how much light is missing, faded to nothing at the edges.

@@ -1,6 +1,6 @@
 // "Run a question": replays recorded runs of the Self-Correcting RAG. Nothing is sent anywhere.
 import baked from './baked/rag.json';
-import { setPose } from './progress';
+import { getPose, onPose, setPose } from './progress';
 
 type Run = { question: string; steps: [string, string][]; answer: string[] };
 
@@ -57,6 +57,21 @@ function play(i: number) {
 }
 
 button.addEventListener('click', () => (finish ? finish() : play(next)));
+
+/** Ends a replay that is still running. */
+export const stopReplay = () => finish?.();
+
+// On wide screens scrolling carries the marble too (the last clip, see run.ts): light the steps it passes.
+const tour = baked.clips.length - 1;
+let lit: unknown;
+onPose(() => {
+  const { clip, p } = getPose('rag');
+  if (clip !== tour && lit === undefined) return;
+  const t = p * baked.clips[tour].seconds, node = clip === tour ? baked.clips[tour].marks.findLast(([, at]) => (at as number) <= t)?.[0] : undefined;
+  if (node === lit) return;
+  lit = node;
+  if (clip === tour || clip === 0) light(node as string);
+});
 
 // Back to the introduction once the visitor has moved on.
 new IntersectionObserver(([e]) => {

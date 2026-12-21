@@ -249,6 +249,12 @@ export function seat(cv, t, r) {
   return p.addScaledVector(n, -(cv.ri - r));
 }
 
+export const AWAY = V(0, -60, 0); // out of sight
+/** Between two projects the marble is a picture on the page (src/stage/run.ts). These legs lift it off a machine and set it
+    down on one; before and after them it is away. `hand` in the scene's result says where the picture takes over. */
+export const lift = (a, b, time = 0.6) => [{ at: (u) => a.clone().lerp(b, u).setY(a.y + (b.y - a.y) * u * (1.5 - 0.5 * u)), time }, { at: () => AWAY, time: 0.001 }];
+export const land = (a, b, time = 0.6) => [{ at: () => AWAY, time: 0.001 }, { at: (u) => a.clone().lerp(b, u).setY(a.y + (b.y - a.y) * u * (0.4 + 0.6 * u)), time }];
+
 /** Legs of a marble route: `at(u)` gives the position, `time` its duration, `node` the graph node it is in. */
 export const ride = (cv, a, b, r, time, ease) => ({ at: (u) => seat(cv, a + (b - a) * u, r), time, ease });
 export const hop = (pts, time, ease) => { const c = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); return { at: (u) => c.getPointAt(u), time, ease }; };

@@ -64,8 +64,8 @@ class Actor {
     this.machine!.move(room ? REST[this.name] : getPose(this.name));
     if (without) this.machine!.hide(Number(without));
     const y = height - r.bottom;
-    gl.setViewport(0, y, r.width, r.height);
-    gl.setScissor(0, y, r.width, r.height);
+    gl.setViewport(r.left, y, r.width, r.height);
+    gl.setScissor(r.left, y, r.width, r.height);
     gl.render(this.scene, this.cam);
     this.live(true);
   }
@@ -110,10 +110,10 @@ function Director({ onSlow }: { onSlow: () => void }) {
       if (!r.height) continue;
       if (r.top < vh * 2.5 && r.bottom > -vh * 1.5) void a.load(gl, () => { still.current = 0; invalidate(); });
       else if (r.top > vh * 5 || r.bottom < -vh * 4) a.dispose();
-      if (!a.machine || r.bottom <= 0 || r.top >= size.height) continue;
+      if (!a.machine || r.bottom <= 0 || r.top >= size.height || r.right <= 0 || r.left >= size.width) continue;
       a.draw(gl, r, size.height);
       const pose = getPose(a.name);
-      sign += `${a.name}${r.top}:${pose.clip}:${pose.p};`;
+      sign += `${a.name}${r.left},${r.top}:${pose.clip}:${pose.p};`;
     }
     gl.setScissorTest(false);
     // Keep the loop running while something moves. Waiting for the next event would skip every other frame.

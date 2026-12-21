@@ -1,6 +1,6 @@
 // Section 4: the MoneyPersona graph. Geometry from the approved preview 04.
 // Seven bowls, one per rule in classifyPersonaLogic.py. The marble tries some, then settles in one.
-import { FLOOD, SHADOW, World, C, V, THREE, seat, ride, hop } from './kit.mjs';
+import { FLOOD, SHADOW, World, C, V, THREE, seat, ride, hop, lift, land } from './kit.mjs';
 
 const r = 0.31;
 
@@ -30,6 +30,7 @@ export function money() {
   const bend = (a, m, b, node) => ({ at: (u) => a.clone().multiplyScalar((1 - u) ** 2).addScaledVector(m, 2 * u * (1 - u)).addScaledVector(b, u * u), time: 1.1, ease: 'dwell', node });
   const on = (cv, speed = 6) => ride(cv, 0, 1, r, cv.getLength() / speed);
   const start = V(F[0] + 0.5, F[1] + r + 0.01, F[2] + 0.75), end = V(vi[0] - 0.2, vi[1] + r + 0.01, vi[2] + 0.75);
+  const IN = start.clone().add(V(-0.9, 3, 0.6)), OUT = end.clone().add(V(0.7, 2.6, 0.6));
   const route = [
     { ...bend(start, start, seat(fc, 0, r), 'FetchFeatures'), time: 0.9 }, on(fc),
     jump(seat(fc, 1, r), bowl(3), 0.35, 0.35, { node: 'ClassifyPersona' }),
@@ -42,7 +43,8 @@ export function money() {
   ];
 
   return {
-    world: W, radius: r, clips: [[route]],
+    world: W, radius: r, clips: [[route], [land(IN, start)], [lift(end, OUT)]], // 1 and 2: from the last project, to the next
+    hand: { in: IN, out: OUT },
     anchors: {
       FetchFeatures: [F[0] + 0.1, F[1] + 2.1, F[2] - 0.2], ClassifyPersona: [cl[0] + 0.3, cl[1] + 1.9, cl[2] - 1.6], ColdStartPersona: [co[0], co[1] - 0.95, co[2] + 1.2],
       EnrichContext: [en[0] + 0.1, en[1] + 2.35, en[2] - 0.2], GenerateNarrative: [na[0], na[1] - 0.9, na[2] + 1.25], GenerateVisualSpec: [vi[0] - 0.6, -0.5, vi[2] + 1.6],

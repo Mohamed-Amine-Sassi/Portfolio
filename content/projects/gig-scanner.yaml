@@ -8,3 +8,28 @@ machine: gig
 details: >-
   It searches for freelance and job postings with Tavily, and an LLM on Groq drafts the pitch. Only pitches a person
   approves are sent, by email, through a Gmail MCP server. It is an agent with a human in the loop, not a RAG project.
+
+# The case study page: /work/gig-scanner
+case:
+  role: Personal project. I built the graph, the API and the interface.
+  problem: >-
+    Looking for freelance work means reading many postings that do not fit, then writing nearly the same message again and
+    again. I wanted an agent to do the reading and the first draft, without ever writing to a stranger on its own.
+  decisions:
+    - title: The graph stops before anything is sent
+      text: >-
+        A LangGraph interrupt pauses the run at human_review. I approve, edit or discard each draft, and only then does the
+        graph carry on to send_email.
+    - title: Cheap checks before the LLM
+      text: >-
+        Red flags such as “unpaid” and postings without one matching skill are rejected by plain code. Only what is left costs
+        an LLM call. The final score is 30% keyword match and 70% LLM judgment.
+    - title: Email goes through MCP
+      text: >-
+        Sending is a tool on a Gmail MCP server, so the mailbox sign-in stays outside the agent's own code.
+  result: >-
+    One run searches with Tavily, drops postings it has already seen, scores the new ones, drafts a pitch in the language of the
+    posting, and waits. It runs with Docker Compose: a FastAPI backend, Postgres and a React interface.
+  limits:
+    - The skill keywords and their weights are written for my own profile.
+    - The scores have not been measured against a set of postings labelled by hand.

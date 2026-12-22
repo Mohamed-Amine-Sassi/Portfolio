@@ -3,6 +3,6 @@
 milestones:
   - { date: '2023', text: Started software engineering at ISSAT Sousse }
   - { date: '2025', text: Built full-stack apps with the MERN stack, short: Built full-stack MERN apps }
-  - { date: Feb 2026, text: 'Built StudentChatBot, a RAG assistant' }
+  - { date: Feb 2026, text: 'Built StudentChatBot, a RAG assistant', short: Built StudentChatBot }
   - { date: July 2026, text: 'Interned at Attijari bank, on MoneyPersona', short: Interned at Attijari bank }
   - { date: Nov 2026, text: Teaching a year-long course on LLMs, short: Teaching a year-long LLM course }

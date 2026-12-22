@@ -57,8 +57,10 @@ def build_chunks() -> tuple[list[Chunk], Chunk]:
         about = _clean(p["description"])
         extra = [p.get("details", ""), p.get("stack") and f"Built with {p['stack']}", p.get("tech") and f"Built with {', '.join(p['tech'])}.", p.get("date") and f"Date: {p['date']}."]
         chunks.append(Chunk(p["name"], _clean(f"{p['name']} is a project by {name}. {about}{'' if about.endswith('.') else '.'} " + " ".join(e for e in extra if e)), source, link))
+        if c := p.get("case"):
+            chunks.append(Chunk(f"{p['name']} decisions", _clean(f"How and why {name} built {p['name']}. {c['role']} {c['problem']} " + " ".join(f"{d['title']}: {d['text']}" for d in c["decisions"]) + f" {c.get('result', '')} Limits: " + " ".join(c["limits"])), source, link))
         if s := p.get("scores"):
-            chunks.append(Chunk(f"{p['name']} scores", f"{s['label']}, measured for {p['name']}: " + ", ".join(f"{n} {v}" for v, n in s["values"]) + ". These are the scores of the plain baseline, not of the self-correcting version.", source, link))
+            chunks.append(Chunk(f"{p['name']} scores", f"{s['label']}, measured for {p['name']}: " + "; ".join(f"{what} " + ", ".join(f"{n} ({c})" for n, c in zip(n, s.get("columns") or ["plain baseline, not the self-correcting version"])) for what, *n in s["values"]) + ".", source, link))
     chunks += [Chunk(f["title"], _clean(f["text"]), f["source"], f["link"]) for f in agent["facts"]]
     overview = Chunk("Overview", f"{name}: {me['intro']} {me['status']} All {len(projects)} projects: " + "; ".join(f"{p['name']} ({_clean(p['description']).split('. ')[0].rstrip('.')}{'; built with ' + ', '.join(p['tech']) if p.get('tech') else ''})" for p in projects) + ".", "All projects", "#work")
     return chunks, overview

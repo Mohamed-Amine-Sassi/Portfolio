@@ -29,8 +29,9 @@ const course = (await getEntry('teaching', 'course'))!.data;
 const { milestones } = (await getEntry('timeline', 'timeline'))!.data;
 const agent = (await getEntry('agent', 'agent'))!.data;
 const others = (await getCollection('projects', (p) => !p.data.machine)).map((p) => p.data);
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: me.name, jobTitle: 'AI engineer', description: me.intro, email: `mailto:${me.email}`, url: Astro.site?.href, sameAs: [me.github, me.linkedin], knowsLanguage: me.languages, affiliation: { '@type': 'CollegeOrUniversity', name: 'ISSAT Sousse' } };
 ---
-<Base title={`${me.name}, AI engineer`} description={me.intro} opening>
+<Base title={`${me.name}, AI engineer`} description={me.intro} data={person} opening>
   <a class="skip" href="#main">Skip to content</a>
   <Nav name={me.name} />
   <main id="main">

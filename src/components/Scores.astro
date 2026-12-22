@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { scores: NonNullable<CollectionEntry<'projects'>['data']['scores']> }
+const { scores } = Astro.props;
+---
+<table class="scores">
+  <caption>{scores.label}</caption>
+  {scores.columns && <thead><tr><td></td>{scores.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>}
+  <tbody>{scores.values.map(([what, ...n]) => <tr><th scope="row">{what}</th>{n.map((x) => <td>{x.toFixed(2)}</td>)}</tr>)}</tbody>
+</table>
+<style>
+  .scores { border-collapse: collapse; line-height: 1.35; }
+  caption { text-align: left; padding-bottom: 0.5em; }
+  thead th { font-weight: 650; font-size: 0.9em; text-align: right; padding-left: 1.4em; }
+  tbody th { font-weight: 500; text-align: left; }
+  tbody td { font-size: 1.6em; font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; padding-left: 0.7em; line-height: 1.25; }
+</style>

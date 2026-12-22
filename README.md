@@ -25,6 +25,8 @@ The page works without `.env`. Only the chatbot needs it.
 | A project | `content/projects/` | `npm run answers` |
 | Your motto, status or the first machine's labels | `content/profile/profile.yaml` | `npm run answers` |
 | The course or the timeline | `content/teaching/`, `content/timeline/` | `npm run bake`, `npm run posters`, `npm run answers` |
+| A project's case study page | `case` in its `content/projects/` file | `npm run answers` |
+| The CV | `scripts/cv.html` | `npm run cv` |
 | Other chatbot facts | `content/agent/agent.yaml` | `npm run answers` |
 
 `npm run answers` records the suggested questions again. Without it the site still works, but they are answered live.

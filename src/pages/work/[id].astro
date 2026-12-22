@@ -1,0 +1,82 @@
+---
+// The case study of a project: any content/projects file with a `case`.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Scores from '../../components/Scores.astro';
+
+export async function getStaticPaths() {
+  const list = await getCollection('projects', (p) => !!p.data.case);
+  return list.map((p) => ({ params: { id: p.id }, props: { p: p.data, others: list.filter((o) => o.id !== p.id).map((o) => ({ id: o.id, name: o.data.name })) } }));
+}
+const { p, others } = Astro.props;
+const me = (await getEntry('profile', 'profile'))!.data;
+const c = p.case!;
+const tools = p.stack ?? (p.tech && `${p.tech.join(', ')}.`);
+---
+<Base title={`${p.name}, by ${me.name}`} description={p.description}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class:list={["case-nav", p.machine === "gig" && "day"]}><a href="/">{me.name}</a><a href="/#work">All projects</a></header>
+  <main id="main" class="case">
+    <div class:list={["case-top", p.machine === "gig" && "day"]}>
+      <div class="case-title">
+        <h1>{p.name}</h1>
+        <p>{p.description}</p>
+      </div>
+      {p.machine && (
+        <picture aria-hidden="true">
+          <img src={`/posters/${p.machine}-wide.webp`} alt="" decoding="async" fetchpriority="high" />
+        </picture>
+      )}
+    </div>
+    <div class="case-text">
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>{c.role}</dd></div>
+        {tools && <div><dt>Built with</dt><dd>{tools}</dd></div>}
+        {p.github && <div><dt>Code</dt><dd><a href={p.github}>{p.github.replace('https://', '')}</a></dd></div>}
+      </dl>
+      <h2>The problem</h2>
+      <p>{c.problem}</p>
+      <h2>What I decided, and why</h2>
+      {c.decisions.map((d) => <><h3>{d.title}</h3><p>{d.text}</p></>)}
+      {(c.result || p.scores) && <h2>The result</h2>}
+      {c.result && <p>{c.result}</p>}
+      {p.scores && <Scores scores={p.scores} />}
+      <h2>What it does not do well yet</h2>
+      <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
+      <nav class="case-more" aria-label="Other projects">
+        {others.map((o) => <a class="btn btn-line" href={`/work/${o.id}`}>{o.name}</a>)}
+        <a class="btn" href={`mailto:${me.email}`}>Write an email</a>
+      </nav>
+    </div>
+  </main>
+</Base>
+<style>
+  .case-nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 20px; padding: 18px clamp(18px, 4vw, 64px); color: var(--white); font-weight: 650; }
+  .case-nav a { text-decoration: none; padding: 10px 0; }
+  .case-nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .case { background: var(--ivory); min-height: 100vh; }
+  .case-top { position: relative; overflow: hidden; background: var(--night); color: var(--white); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 24px; padding: 88px clamp(18px, 4vw, 64px) 40px; }
+  h1 { font-size: clamp(38px, 5.4vw, 84px); }
+  .case-title p { margin-top: 1em; font-size: clamp(16px, 1.4vw, 20px); max-width: 32em; }
+  /* The Gig Scanner machine is lit for an ivory floor. */
+  .day { background: var(--ivory); color: var(--ink); }
+  .case-nav.day { background: none; }
+  /* The poster has spare room around the machine. */
+  picture { display: block; overflow: hidden; aspect-ratio: 1.65; mask: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent) intersect, linear-gradient(transparent, #000 10%, #000 85%, transparent); }
+  picture img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.5; }
+  .case-text { max-width: 720px; margin: 0 auto; padding: 56px 24px 88px; font-size: 18px; line-height: 1.6; }
+  .case-facts { margin: 0; }
+  .case-facts div { display: grid; grid-template-columns: 7em 1fr; gap: 12px; padding: 6px 0; }
+  dt { font-weight: 750; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 1.7em 0 0.5em; }
+  h3 { font-size: 20px; font-weight: 750; line-height: 1.3; margin: 1.3em 0 0.2em; }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.4em 0; }
+  .case-more { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 56px; }
+  @media (max-width: 760px) {
+    .case-top { grid-template-columns: minmax(0, 1fr); padding-bottom: 20px; }
+    .case-text { font-size: 17px; padding-top: 32px; }
+    .case-facts div { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

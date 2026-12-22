@@ -11,7 +11,7 @@ const { project: p } = Astro.props;
   <div class="gig-copy">
     <h2>{p.name}</h2>
     <p>{p.description}</p>
-    <p class="gig-more tall-only">{p.stack} <a class="text-link" href={p.github}>See the code</a></p>
+    <p class="gig-more tall-only">{p.stack} <span class="links"><a class="text-link" href="/work/gig-scanner">How I built it</a> <a class="text-link" href={p.github}>Code</a></span></p>
   </div>
   <div class="frame gig-frame needs-js">
     <div class="gig-review">
@@ -22,7 +22,7 @@ const { project: p } = Astro.props;
       <p class="gig-status" role="status">Three drafts are waiting for you. This is a demo, so nothing is sent.</p>
     </div>
   </div>
-  <p class="gig-stack"><span>{p.stack}</span> <a class="text-link" href={p.github}>See the code</a></p>
+  <p class="gig-stack"><span>{p.stack}</span> <span class="links"><a class="text-link" href="/work/gig-scanner">How I built it</a> <a class="text-link" href={p.github}>Code</a></span></p>
 </Scene>
 <script>
   import '../stage/review';

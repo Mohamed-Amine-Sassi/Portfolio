@@ -19,10 +19,11 @@ const { me } = Astro.props;
     <p class="motto">{me.motto}</p>
     <p class="actions">
       <a class="btn" href="#work" data-follow>Follow the marble</a>
-      <a class="btn btn-line wide-only" href="#contact">Get in touch</a>
+      <a class="btn btn-line wide-only" href="#ask">Ask my agent</a>
+      {me.cv && <a class="btn btn-line" href={me.cv}>CV</a>}
     </p>
   </div>
-  <p class="hero-status">{me.status}</p>
+  <p class="hero-status"><span class="wide-only">{me.status}</span><span class="tall-only">{me.statusShort}</span></p>
 </Scene>
 <script>
   import baked from '../stage/baked/hero.json';

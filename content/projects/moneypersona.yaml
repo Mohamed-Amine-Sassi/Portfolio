@@ -1,11 +1,37 @@
 name: MoneyPersona
 description: Built during my internship at Attijari bank Tunisie. It turns transactions into a financial persona. Rules pick the persona, and the LLM writes the story.
 machine: money
-# No `github:` on purpose: the public repo still has live keys in its history. Add the link once they are replaced.
+github: https://github.com/Mohamed-Amine-Sassi/MoneyPersona2
 # Not shown on the page: facts for the chatbot.
 details: >-
   It is a LangGraph pipeline, served with FastAPI, that reads a bank customer's features from MongoDB and validates them.
-  Rules, not the LLM, choose the financial persona. An LLM on Groq then writes the story, and a guardrail checks the
-  text. It can also compare the customer with peers and detect seasonal spending spikes. It is not a RAG project.
+  Rules, not the LLM, choose the financial persona. An LLM on Groq then writes the story in French, from the
+  facts it is given. It also compares the customer with the average of their peer group. It is not a RAG project.
 tech: [Python, LangGraph, FastAPI, MongoDB, Groq]
 date: 2026-07
+
+# The case study page: /work/moneypersona
+case:
+  role: Summer internship at Attijari bank Tunisie, July 2026. I built the LangGraph pipeline.
+  problem: >-
+    A bank knows a lot about how its customers spend, but a table of figures is dull to read. MoneyPersona turns a year of
+    transactions into a short, playful recap, with a spending persona and a few story cards.
+  decisions:
+    - title: Rules pick the persona, not the LLM
+      text: >-
+        Seven rules read the customer's figures in a fixed order, and the first match wins. The same customer always gets
+        the same persona, and I can say exactly why. The LLM only writes the text around it.
+    - title: The LLM gets facts, not freedom
+      text: >-
+        The busiest month and the top spending category are worked out in code and handed to the model by name. The prompt
+        forbids any number that is not in the input.
+    - title: A path for new customers
+      text: >-
+        With fewer than 15 transactions a persona would be a guess. Those customers skip the rules and the peer comparison,
+        and get a newcomer story instead of an error.
+  result: >-
+    A FastAPI service that takes a customer number and returns the persona, a comparison with the average of their peer group,
+    and four to six story cards in French, with amounts in Tunisian dinars.
+  limits:
+    - The ban on invented numbers is an instruction to the model. No code checks the finished text yet.
+    - The thresholds in the rules were set by hand, not learned from data.

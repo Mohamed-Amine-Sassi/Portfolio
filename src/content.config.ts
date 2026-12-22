@@ -11,6 +11,8 @@ const profile = defineCollection({
     stations: z.array(z.strictObject({ name: z.enum(['Study', 'Build', 'Teach']), text: z.string().min(1), to: z.enum(['work', 'teaching', 'about', 'contact']) })).length(3),
     intro: z.string().min(1),
     status: z.string().min(1),
+    statusShort: z.string().min(1), // phones
+    cv: z.string().regex(/^\/.+\.pdf$/).optional(),
     github: z.url(),
     linkedin: z.url(),
     email: z.email(),
@@ -39,7 +41,15 @@ const projects = defineCollection({
     motif: z.enum(['document', 'scan', 'dumbbell', 'harvest', 'chat', 'layers', 'terminal', 'flower']).optional(),
     order: z.number().optional(),
     machine: z.enum(['rag', 'gig', 'money']).optional(),
-    scores: z.strictObject({ label: z.string(), values: z.array(z.tuple([z.number(), z.string()])) }).optional(),
+    scores: z.strictObject({ label: z.string(), columns: z.array(z.string()).optional(), values: z.array(z.tuple([z.string()], z.number())) }).optional(),
+    // A page of its own at /work/<file name>.
+    case: z.strictObject({
+      role: z.string().min(1),
+      problem: z.string().min(1),
+      decisions: z.array(z.strictObject({ title: z.string().min(1), text: z.string().min(1) })).min(1),
+      result: z.string().min(1).optional(),
+      limits: z.array(z.string().min(1)).min(1),
+    }).optional(),
     runs: z.array(z.strictObject({
       question: z.string().min(1),
       steps: z.array(z.tuple([z.string(), z.string()])).min(1),

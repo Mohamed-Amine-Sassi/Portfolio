@@ -149,10 +149,11 @@ html:not(.js) .needs-js { display: none; }
 .station:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-status { position: absolute; left: var(--pad); bottom: max(18px, 40 * var(--u)); width: max(300px, 440 * var(--u)); }
+.hero-copy .btn { padding-inline: 1.15em; }
 .tall-only { display: none; }
 
 @media (max-aspect-ratio: 1/1) {
-  .wide-only, .hero-status, .station span { display: none; }
+  .wide-only, .station span { display: none; }
   /* On a phone the tabs sit at the bottom, where a thumb reaches them. --dock is the room they need. */
   :root { --dock: calc(max(10px, 14 * var(--u)) + 62px + env(safe-area-inset-bottom, 0px)); }
   .js .tabs { position: fixed; left: max(12px, 14 * var(--u)); right: max(12px, 14 * var(--u)); bottom: calc(max(10px, 14 * var(--u)) + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; }
@@ -164,6 +165,7 @@ html:not(.js) .needs-js { display: none; }
   .hero-copy { right: var(--pad); width: auto; top: calc(84 * var(--u)); translate: none; margin: 0; }
   .hero-copy h1 { font-size: calc(44 * var(--u)); }
   .motto { font-size: max(15px, 19 * var(--u)); margin: 0.6em 0 0.85em; }
+  .hero-status { left: var(--pad); right: var(--pad); width: auto; bottom: calc(var(--dock) + 6px); font-size: max(11.5px, 12.5 * var(--u)); line-height: 1.3; }
   .station { left: calc(50% + var(--tx) * 100%); top: calc(50% + var(--ty) * 100%); font-size: max(10px, 11 * var(--u)); padding: 6px 0; }
 }
 /* Opening: see src/components/Opening.astro. Every time below is a part of --op. */
@@ -283,11 +285,8 @@ html:not(.js) .needs-js { display: none; }
 .rag-note { margin: -0.6em 0 1em; font-size: max(12.5px, 14 * var(--u)); color: #cfdcf7; }
 .rag-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
 .text-link { font-weight: 600; text-underline-offset: 0.25em; padding: 10px 0; }
+.links { display: inline-flex; gap: 20px; white-space: nowrap; }
 .rag-scores { position: absolute; left: var(--pad); bottom: max(18px, 36 * var(--u)); font-size: max(13px, 16 * var(--u)); line-height: 1.35; }
-.rag-scores > p { max-width: 12.5em; }
-.rag-scores dl { margin-top: 0.5em; }
-.rag-scores dl div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0.9em; }
-.rag-scores dd { font-size: 1.87em; font-weight: 750; line-height: 1.25; font-variant-numeric: tabular-nums; }
 
 /* Gig Scanner */
 .gig-copy { position: absolute; right: var(--pad); top: calc(112 * var(--u)); width: calc(610 * var(--u)); }
@@ -402,6 +401,7 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .label.edge-l { translate: -12% -50%; }
   .label.edge-r { translate: -88% -50%; }
   .rag-scores { display: none; }
+  .rag-copy .links a + a { display: none; } /* no room: the code link is on the case study page */
   .rag-copy { position: absolute; inset: calc(84 * var(--u)) var(--pad) calc(var(--dock) + 12px); width: auto; display: flex; flex-direction: column; }
   .rag-copy h2 { font-size: calc(39 * var(--u)); }
   .rag-swap { margin: 12px 0 0; }
@@ -470,6 +470,9 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .marble { left: auto; right: calc(52 * var(--u)); top: calc(94 * var(--u)); width: calc(62 * var(--u)); }
 }
 
+/* Short phones: the machine reaches down to the tabs. */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 1/2) { .hero-status { display: none; } }
+
 /* Small phones: the replay note needs to fit between the machine and the buttons. */
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
   .rag-copy { bottom: calc(var(--dock) + 4px); }
@@ -488,7 +491,7 @@ a.tile-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .tabs a { min-height: 38px; font-size: 14px; padding: 0 12px; }
   .actions { flex-wrap: nowrap; }
   .btn { font-size: 15px; padding: 0 1.2em; white-space: nowrap; }
-  .rag-scores, .rag-path, .rag-copy .text-link { display: none; }
+  .rag-scores, .rag-path, .rag-copy .links { display: none; }
   .rag-copy { top: 60px; bottom: 14px; width: 262px; display: flex; flex-direction: column; }
   .rag-about, .rag-run { font-size: 13.5px; line-height: 1.35; }
   .rag-swap { margin: 8px 0 auto; }

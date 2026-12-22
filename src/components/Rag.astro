@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Scene from './Scene.astro';
 import Labels from './Labels.astro';
+import Scores from './Scores.astro';
 import baked from '../stage/baked/rag.json';
 interface Props { project: CollectionEntry<'projects'>['data'] }
 const { project: p } = Astro.props;
@@ -21,13 +22,12 @@ const { project: p } = Astro.props;
     <p class="rag-note" hidden>Replay of a real run on an AI textbook.</p>
     <p class="rag-actions">
       <button class="btn needs-js" type="button" data-run>Run a question</button>
-      <a class="text-link" href={p.github}>See the code</a>
+      <span class="links"><a class="text-link" href="/work/self-correcting-rag">How I built it</a> <a class="text-link" href={p.github}>Code</a></span>
     </p>
   </div>
   {p.scores && (
     <div class="rag-scores">
-      <p>{p.scores.label}</p>
-      <dl>{p.scores.values.map(([n, what]) => <div><dt>{what}</dt><dd>{n.toFixed(2)}</dd></div>)}</dl>
+      <Scores scores={p.scores} />
     </div>
   )}
   <script type="application/json" data-runs is:inline set:html={JSON.stringify(p.runs ?? []).replace(/</g, '\\u003c')} />

@@ -15,6 +15,7 @@ import { story } from './story.mjs';
 import { ask } from './ask.mjs';
 import { end } from './end.mjs';
 import { shots, TALL, WIDE } from '../../src/stage/cameras.ts';
+import { pack } from '../../src/stage/pack.ts';
 
 const scenes = { hero, rag, gig, money, teach, story, ask, end };
 const only = process.argv[2];
@@ -125,7 +126,7 @@ for (const [name, make] of Object.entries(scenes)) {
   const pad = Buffer.alloc((4 - ((4 + head.length) % 4)) % 4, 32);
   const len = Buffer.alloc(4);
   len.writeUInt32LE(head.length + pad.length);
-  const bin = gzipSync(Buffer.concat([len, head, pad, ...[pos, nor, col, idx, path, uvs].map((a) => Buffer.from(a.buffer))]), { level: 9 });
+  const bin = gzipSync(Buffer.concat([len, head, pad, pack(pos, 4), pack(nor, 4), pack(col, 4), pack(idx, 3), ...[path, uvs].map((a) => Buffer.from(a.buffer))]), { level: 9 });
   writeFileSync(new URL(`${name}.mesh`, out), bin);
 
   // What the page itself needs: label positions inside the design frame, and when each node is reached.

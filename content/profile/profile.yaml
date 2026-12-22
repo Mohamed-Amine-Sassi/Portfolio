@@ -9,6 +9,8 @@ stations:
   - { name: Teach, text: Year-long LLM course, to: teaching }
 intro: AI engineer working on RAG pipelines, tool-calling agents and multi-agent systems with LangGraph.
 status: Software engineering student at ISSAT Sousse. Interned at Attijari bank. Based in Nabeul, Tunisia.
+statusShort: Software engineering student. Interned at Attijari bank.
+cv: /Mohamed-Amine-Sassi-CV.pdf # made by `npm run cv`
 github: https://github.com/Mohamed-Amine-Sassi
 linkedin: https://www.linkedin.com/in/sassi-mohamed-amine
 email: sssmouhamedamine@gmail.com

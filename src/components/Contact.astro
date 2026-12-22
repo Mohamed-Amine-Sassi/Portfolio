@@ -13,6 +13,7 @@ const { me } = Astro.props;
     <a class="end-email" href={`mailto:${me.email}`}>{me.email}</a>
     <div class="actions">
       <a class="btn" href={`mailto:${me.email}`}>Write an email</a>
+      {me.cv && <a class="btn btn-line" href={me.cv}>CV</a>}
       <a class="btn btn-line" href={me.linkedin}>LinkedIn</a>
       <a class="btn btn-line" href={me.github}>GitHub</a>
     </div>

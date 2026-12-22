@@ -12,9 +12,9 @@ machine: rag
 scores:
   label: Plain RAG baseline, RAGAS on 50 questions
   values:
-    - [0.85, faithfulness]
-    - [0.72, answer relevancy]
-    - [0.86, context precision]
+    - [faithfulness, 0.85]
+    - [answer relevancy, 0.72]
+    - [context precision, 0.86]
 
 # Real recorded runs (screenshots docs/1.png and docs/2.png of the repo). The marble follows `steps`.
 # After changing the node order, run `npm run bake`.
@@ -48,3 +48,27 @@ details: >-
   It is a RAG system that answers questions about your own PDF. Its nodes are Retrieve, GradeDocuments, RewriteQuery,
   Generate, GradeAnswer and NoAnswer. It was evaluated with RAGAS, and a Streamlit app shows each step live.
 tech: [Python, LangGraph, Groq, RAGAS, Streamlit]
+
+# The case study page: /work/self-correcting-rag
+case:
+  role: Personal project. I built the pipeline, the evaluation and the Streamlit app.
+  problem: >-
+    A plain RAG pipeline retrieves chunks and answers, even when the chunks have nothing to do with the question. It sounds
+    confident and can be wrong. I wanted one that notices, tries again, and can say it found nothing.
+  decisions:
+    - title: Two checks, two different fixes
+      text: >-
+        If the chunks are irrelevant, the search was bad, so the query is rewritten. If the answer is not supported by the
+        chunks, the writing was bad, so it is written again with the unsupported claims as feedback.
+    - title: Every loop has a limit
+      text: >-
+        Three rewrites and three answers at most. After that the graph says it could not find the answer, instead of looping
+        or guessing.
+    - title: I checked the judge too
+      text: >-
+        A small local model scored the first evaluation and gave 14 answers zero for faithfulness. I scored those again with a
+        stronger model, and 13 of them became 0.67 to 1.0. The judge was wrong, not the answers.
+  limits:
+    - An answer split across two chunks can be missed.
+    - Checking takes several LLM calls per question, so it is slower than plain RAG.
+    - Answers are graded by an LLM, which can be wrong too.

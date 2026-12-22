@@ -1,6 +1,7 @@
 // A baked machine: one mesh with light stored per vertex, glass, a floor shadow and live marbles.
 // There are no real-time lights or shadow maps. Marbles shade their surroundings analytically.
 import * as THREE from 'three';
+import { unpack } from './pack';
 import type { Pose } from './progress';
 
 type Head = {
@@ -19,7 +20,15 @@ export async function loadBaked(url: string): Promise<Baked> {
   // Some hosts unpack gzip on the way; only unpack if it still is gzip.
   if (b[0] === 0x1f && b[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const len = new DataView(buf).getUint32(0, true);
-  return { head: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))), buf, at: 4 + len };
+  const head: Head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len)));
+  // Position, normal, colour, index: see pack.ts.
+  let at = 4 + len;
+  for (const [Kind, n, stride] of [[Int16Array, head.v * 4, 4], [Int8Array, head.v * 4, 4], [Uint8Array, head.v * 4, 4], [Uint32Array, head.i, 3]] as const) {
+    const to = new Kind(buf, at, n);
+    unpack(new Uint8Array(buf.slice(at, at + to.byteLength)), to, stride);
+    at += to.byteLength;
+  }
+  return { head, buf, at: 4 + len };
 }
 
 const SUN = 2.15, SKY = 1.35;

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mohamed Amine Sassi, CV</title>
+<style>
+  @page { size: A4; margin: 15mm 18mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 10.5pt/1.32 'Liberation Serif', 'Times New Roman', serif; color: #000; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; }
+  h1 { font-size: 18pt; line-height: 1.2; }
+  h2 { font-size: 11.5pt; text-align: center; margin: 9pt 0 4pt; padding-bottom: 1pt; border-bottom: 0.75pt solid #000; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .item { margin-bottom: 5pt; }
+  ul { padding-left: 13pt; }
+  .skills p { margin-bottom: 1.5pt; }
+</style></head><body>
+<header>
+  <h1>Mohamed Amine Sassi</h1>
+  <p>Nabeul, Tunisia • <a href="mailto:sssmouhamedamine@gmail.com">sssmouhamedamine@gmail.com</a> • <a href="https://mohamed-amine-sassi.vercel.app">mohamed-amine-sassi.vercel.app</a></p>
+  <p><a href="https://www.linkedin.com/in/sassi-mohamed-amine">linkedin.com/in/sassi-mohamed-amine</a> • <a href="https://github.com/Mohamed-Amine-Sassi">github.com/Mohamed-Amine-Sassi</a></p>
+</header>
+
+<h2>Education</h2>
+<div class="item">
+  <p class="row"><b>ISSAT Sousse (Institut Supérieur des Sciences Appliquées et de Technologie)</b><span>Sousse, Tunisia</span></p>
+  <p class="row"><i>Engineer’s degree in Software Engineering</i><span>Sep 2023 – Jun 2028 (expected)</span></p>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+  <p class="row"><b>Attijari bank Tunisie</b><span>Tunis, Tunisia</span></p>
+  <p class="row"><i>Summer Intern</i><span>Jul 2026</span></p>
+  <ul><li>Built the LangGraph pipeline of MoneyPersona, which turns a customer’s transactions into a financial persona (see below).</li></ul>
+</div>
+
+<h2>AI Projects</h2>
+<div class="item">
+  <p class="row"><span><b>Self-Correcting RAG</b> – LangGraph, Groq, Chroma, RAGAS, Streamlit, Docker</span><span>Nov 2026</span></p>
+  <ul>
+    <li>Built a question-answering system over PDFs that grades the chunks it retrieves, rewrites failed queries, and checks that each answer is supported by the document.</li>
+    <li><!--RAG-->Evaluated the pipeline with RAGAS on 50 questions, and found and corrected 13 false zero scores given by the judge model.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span><b>Gig Scanner</b> – LangGraph, MCP, FastAPI, Postgres, React, Docker</span><span>Aug – Oct 2026</span></p>
+  <ul>
+    <li>Built an agent that finds job postings, scores their fit and drafts pitches, then pauses for human approval before any email is sent through a Gmail MCP server.</li>
+    <li>Reduced LLM calls by rejecting unsuitable postings with rules before the model scores the rest.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span><b>MoneyPersona</b> – LangGraph, FastAPI, Groq, MongoDB</span><span>Jul 2026</span></p>
+  <ul>
+    <li>Designed seven ordered rules that pick the persona without an LLM, so that every result is repeatable and explainable.</li>
+    <li>Limited the LLM to writing the recap, in French, from facts computed in code, with a separate path for new customers.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span><b>Portfolio Chatbot</b> – LangGraph, Groq, Python, Upstash Redis, Vercel</span><span>Dec 2026</span></p>
+  <ul>
+    <li>Deployed a self-checking RAG agent that answers visitors’ questions about the portfolio, names its sources, and says when it does not know.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span><b>StudentChatBot</b> – Llama 3.2, Ollama, ChromaDB, Flask, React</span><span>Feb 2026</span></p>
+  <ul>
+    <li>Built a RAG assistant that answers students’ questions about their course PDFs with a language model running locally.</li>
+  </ul>
+</div>
+
+<h2>Leadership &amp; Activities</h2>
+<div class="item">
+  <p class="row"><b>Microsoft ISSAT Sousse Club</b><span>Sousse, Tunisia</span></p>
+  <p class="row"><i>Instructor, year-long LLM course</i><span>Nov 2026 – Present</span></p>
+  <ul><li>Teach students to build a chatbot, then RAG systems and agents with LangChain and LangGraph.</li></ul>
+</div>
+
+<h2>Skills &amp; Certifications</h2>
+<div class="skills">
+  <p><b>AI:</b> LangGraph, LangChain, RAG, tool-calling and multi-agent systems, MCP, RAGAS, Groq, Ollama, Chroma</p>
+  <p><b>Software:</b> Python, FastAPI, TypeScript, React, Node.js, Express, MongoDB, PostgreSQL, Docker, GitHub Actions</p>
+  <p><b>Certifications:</b> DataCamp AI Engineer for Developers Associate; CCNA: Switching, Routing, and Wireless Essentials</p>
+  <p><b>Languages:</b> Arabic (native), French (professional), English (professional)</p>
+</div>
+</body></html>

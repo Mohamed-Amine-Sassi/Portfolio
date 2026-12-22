@@ -151,6 +151,11 @@ html:not(.js) .needs-js { display: none; }
 .hero-status { position: absolute; left: var(--pad); bottom: max(18px, 40 * var(--u)); width: max(300px, 440 * var(--u)); }
 .hero-copy .btn { padding-inline: 1.15em; }
 .tall-only { display: none; }
+/* Phones, upright or on their side: no room for three buttons, so the chatbot takes the first place. */
+@media (max-aspect-ratio: 1/1) and (max-width: 600px), (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .hero-copy [data-follow] { display: none; }
+  .hero-copy .hero-ask { background: var(--btn, var(--ink)); color: var(--btn-text, var(--white)); box-shadow: none; }
+}
 
 @media (max-aspect-ratio: 1/1) {
   .wide-only, .station span { display: none; }

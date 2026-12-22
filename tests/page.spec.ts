@@ -40,7 +40,7 @@ for (const [w, h] of sizes) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     const nav = (await page.locator('.nav-name').boundingBox())!, h1 = (await page.locator('h1').boundingBox())!;
     expect(h1.y).toBeGreaterThanOrEqual(nav.y + nav.height - 4);
-    const button = (await page.locator('.hero-copy .btn').first().boundingBox())!;
+    const button = (await page.locator('.hero-copy .btn:visible').first().boundingBox())!;
     expect(button.height).toBeGreaterThanOrEqual(43);
     expect(button.y + button.height).toBeLessThan(h);
     expect(await clashes(page, 'hero', '.station,.hero-copy h1,.motto,.hero-copy .btn,.hero-status')).toEqual([]);
@@ -75,3 +75,18 @@ test('"Follow the marble" runs the machine and arrives at the work section', asy
   await expect(page.locator('.nav')).toHaveAttribute('data-tone', 'light');
   expect(errors).toEqual([]);
 });
+
+for (const [w, h, phone] of [[390, 844, true], [320, 568, true], [844, 390, true], [768, 1024, false], [1440, 900, false]] as const) {
+  test(`hero buttons ${w}x${h}: ${phone ? 'the chatbot and the CV' : 'all three'}, on one line`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    const names = phone ? ['Ask my agent', 'CV'] : ['Follow the marble', 'Ask my agent', 'CV'];
+    const shown = page.locator('.hero-copy .btn:visible');
+    await expect(shown).toHaveText(names);
+    const tops = await shown.evaluateAll((all) => all.map((e) => Math.round((e as HTMLElement).offsetTop)));
+    expect(new Set(tops).size).toBe(1);
+    if (!phone) return;
+    await shown.first().click();
+    await expect(page.locator('#ask .ask-form input')).toBeInViewport({ timeout: 10_000 });
+  });
+}

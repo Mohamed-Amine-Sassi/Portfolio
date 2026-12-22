@@ -8,13 +8,14 @@ short: >-
 github: https://github.com/Mohamed-Amine-Sassi/SelfCorrectingRAG
 machine: rag
 
-# Scores of the PLAIN baseline, from the README. They are not the self-correcting result.
+# From the README, December 2026. Both versions: same 50 questions, same local judge (qwen2.5:7b).
 scores:
-  label: Plain RAG baseline, RAGAS on 50 questions
+  label: RAGAS, same 50 questions and judge
+  columns: [plain RAG, self-correcting]
   values:
-    - [faithfulness, 0.85]
-    - [answer relevancy, 0.72]
-    - [context precision, 0.86]
+    - [faithfulness, 0.94, 0.94]
+    - [answer relevancy, 0.72, 0.76]
+    - [context precision, 0.84, 0.91]
 
 # Real recorded runs (screenshots docs/1.png and docs/2.png of the repo). The marble follows `steps`.
 # After changing the node order, run `npm run bake`.
@@ -46,7 +47,7 @@ runs:
 # Not shown on the page: facts for the chatbot.
 details: >-
   It is a RAG system that answers questions about your own PDF. Its nodes are Retrieve, GradeDocuments, RewriteQuery,
-  Generate, GradeAnswer and NoAnswer. It was evaluated with RAGAS, and a Streamlit app shows each step live.
+  Generate, GradeAnswer and NoAnswer. It was evaluated with RAGAS against plain RAG, and a Streamlit app shows each step live.
 tech: [Python, LangGraph, Groq, RAGAS, Streamlit]
 
 # The case study page: /work/self-correcting-rag
@@ -68,7 +69,11 @@ case:
       text: >-
         A small local model scored the first evaluation and gave 14 answers zero for faithfulness. I scored those again with a
         stronger model, and 13 of them became 0.67 to 1.0. The judge was wrong, not the answers.
+  result: >-
+    I compared it with plain RAG on the same 50 questions, with the same judge. Grading the chunks gave cleaner context, and
+    answers were slightly more relevant. Faithfulness was already high and did not change.
   limits:
+    - The 50 questions never triggered a query rewrite, and only 3 answers were written again. The retry loops need harder questions to be tested.
     - An answer split across two chunks can be missed.
     - Checking takes several LLM calls per question, so it is slower than plain RAG.
     - Answers are graded by an LLM, which can be wrong too.

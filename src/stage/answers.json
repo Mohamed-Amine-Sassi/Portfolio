@@ -1,5 +1,5 @@
 {
- "version": "72a94a51a88bf6dc",
+ "version": "046b7ef9b2ca7aed",
  "answers": {
   "What did Mohamed Amine build at Attijari bank?": {
    "steps": [
@@ -9,7 +9,7 @@
     ],
     [
      "GradeDocuments",
-     "2 relevant"
+     "3 relevant"
     ],
     [
      "Generate",
@@ -20,7 +20,7 @@
      "passed"
     ]
    ],
-   "answer": "During his July 2026 internship at Attijari bank Tunisie, Mohamed Amine built MoneyPersona, a LangGraph pipeline served with FastAPI that reads customer features from MongoDB, validates them, selects a financial persona by rules, and generates a French story using a Groq LLM.",
+   "answer": "Mohamed Amine built MoneyPersona during his internship at Attijari bank. It is a LangGraph pipeline served with FastAPI that reads customer data from MongoDB, selects a financial persona by rules and generates a French story using an LLM on Groq.",
    "sources": [
     {
      "label": "LinkedIn profile",
@@ -70,7 +70,7 @@
     ],
     [
      "GradeDocuments",
-     "2 relevant"
+     "3 relevant"
     ],
     [
      "Generate",
@@ -81,7 +81,7 @@
      "passed"
     ]
    ],
-   "answer": "The projects that use RAG are Self-Correcting RAG and StudentChatBot.",
+   "answer": "Self-Correcting RAG and StudentChatBot both use RAG techniques. Both projects involve retrieval‑augmented generation for answering questions from documents.",
    "sources": [
     {
      "label": "All projects",

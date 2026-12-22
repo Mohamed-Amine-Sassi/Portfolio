@@ -292,6 +292,9 @@ html:not(.js) .needs-js { display: none; }
 .text-link { font-weight: 600; text-underline-offset: 0.25em; padding: 10px 0; }
 .links { display: inline-flex; gap: 20px; white-space: nowrap; }
 .rag-scores { position: absolute; left: var(--pad); bottom: max(18px, 36 * var(--u)); font-size: max(13px, 16 * var(--u)); line-height: 1.35; }
+/* Narrow columns keep the numbers off the machine. */
+.rag-scores caption { padding-bottom: 0; }
+.rag-scores thead th { width: min-content; max-width: 6.2em; padding-left: 0.9em; line-height: 1.15; vertical-align: bottom; }
 
 /* Gig Scanner */
 .gig-copy { position: absolute; right: var(--pad); top: calc(112 * var(--u)); width: calc(610 * var(--u)); }

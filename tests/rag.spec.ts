@@ -12,9 +12,12 @@ test('baked marble routes match the recorded runs (if not: npm run bake)', () =>
   });
 });
 
-test('the scores are labelled as the plain baseline', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.rag-scores')).toContainText('Plain RAG baseline');
+test('the scores compare plain and self-correcting RAG', async ({ page }) => {
+  for (const [url, table] of [['/', '.rag-scores table'], ['/work/self-correcting-rag', '.case-text table']]) {
+    await page.goto(url);
+    await expect(page.locator(`${table} thead th`)).toHaveText(['plain RAG', 'self-correcting']);
+    await expect(page.locator(`${table} tbody tr`)).toHaveText(project.scores.values.map(([what, ...n]: [string, ...number[]]) => what + n.map((x) => x.toFixed(2)).join('')));
+  }
 });
 
 test('a run lights every node in order, shows the recorded answer, then offers another', async ({ page }) => {
